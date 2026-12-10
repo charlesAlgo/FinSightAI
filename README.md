@@ -72,6 +72,7 @@ streamlit run app/streamlit_app.py
 | [docs/EVALUATION.md](docs/EVALUATION.md) | Metrics and recorded results | B |
 | [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md) | Privacy, transparency, scope rules | D |
 | [docs/RISKS.md](docs/RISKS.md) | Risks and mitigations | E |
+| [docs/FinSight_AI_v2_System_Design.docx](docs/FinSight_AI_v2_System_Design.docx) | The original v2.0 system design document these files were built from | E |
 
 ## Team
 

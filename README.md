@@ -1,0 +1,90 @@
+# FinSight AI
+
+**Financial insights powered by AI.** FinSight AI is a four-agent research assistant built on LangGraph. A research analyst asks a banking question, such as how to compare two chequing accounts. The system answers from a saved snapshot of the Financial Consumer Agency of Canada (FCAC) article "Chequing accounts". Every factual claim cites the passage it was written from, and a second agent checks the claim before release.
+
+> Status: **v2.0 in development** (Team 3). Feature freeze is Saturday 12 December 2026. Testing and documentation are on Sunday 13 December 2026. See [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## What version 2 does
+
+Version 1 used two agents (research and reflection) run in a fixed order by a plain Python driver. Version 2 splits the work across four agents that run as nodes in a LangGraph state graph:
+
+| Agent | Job |
+| --- | --- |
+| **Planner** | Breaks the question into 1 to 4 facets. Stops questions the source cannot answer. |
+| **Retrieval** | Rewrites each facet into search queries in FCAC wording. Keeps only relevant passages (up to 8). |
+| **Writer** | Writes a cited answer for each facet and revises it when asked. |
+| **Reflection** | Checks every claim against its cited passage, and every facet against the plan. |
+
+The main improvement is that the workflow can go back. If the reviewer finds overstated claims, the graph returns to the Writer (at most 2 revisions). If the reviewer finds missing evidence, the graph returns to Retrieval for one more search. Every run ends in a **release** (an approved answer) or a **limitation** (only the supported claims, plus a plain statement of what is missing).
+
+![Architecture](docs/images/architecture.png)
+
+## Technology stack
+
+| Concern | Choice | Why |
+| --- | --- | --- |
+| Language | Python 3.11 | Everyone knows it, and every library below supports it |
+| Orchestration | LangGraph | Graph with conditional edges, typed shared state, in-memory checkpointer |
+| Model | Qwen2.5-7B-Instruct (4-bit, through Ollama) | Runs locally on an 8 GB GPU and follows JSON instructions well |
+| Model server | Ollama, OpenAI-compatible endpoint | Same setup on the GPU laptop and in Colab; only the base URL changes |
+| Schemas | Pydantic v2 | Validates every agent output before it enters the state |
+| Search | scikit-learn `TfidfVectorizer` + cosine similarity | Reproducible, fast, no extra model |
+| Storage | SQLite | One file, no server, easy to inspect |
+| UI | Streamlit | Fast to build; shows the answer, citations and run trace |
+| Quality | pytest, ruff, GitHub Actions | Tests and linting run on every pull request |
+
+Everything is open source and runs on hardware the team already owns. The total cost is $0 (see [docs/COST.md](docs/COST.md)).
+
+## Quick start
+
+Full instructions, including Colab, are in [docs/SETUP.md](docs/SETUP.md).
+
+```bash
+git clone https://github.com/charlesAlgo/FinSightAI.git
+cd FinSightAI
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+cp .env.example .env
+
+ollama pull qwen2.5:7b-instruct
+pytest                       # unit tests (no model needed)
+streamlit run app/streamlit_app.py
+```
+
+## Documentation
+
+| Document | What it covers | Owner role |
+| --- | --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, pull requests, reviews, merging, definition of done | E |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, LangGraph workflow, routing rules, shared state | E |
+| [docs/INTERFACES.md](docs/INTERFACES.md) | Interface contracts, domain and agent classes (frozen at M1) | E |
+| [docs/agents/planner.md](docs/agents/planner.md) | Planner Agent | A |
+| [docs/agents/retrieval.md](docs/agents/retrieval.md) | Retrieval Agent | B |
+| [docs/agents/writer.md](docs/agents/writer.md) | Writer Agent | C |
+| [docs/agents/reflection.md](docs/agents/reflection.md) | Reflection Agent | D |
+| [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) | FCAC snapshot, ingestion, `SourceVersion` and `Chunk` | A |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture Decision Records | Each decision's owner |
+| [docs/COST.md](docs/COST.md) | Money, compute per question, team time | C |
+| [docs/NFR.md](docs/NFR.md) | Non-functional requirements and results | D |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones, exit criteria, cut list | E |
+| [docs/SETUP.md](docs/SETUP.md) | Local and Colab setup, hardware | C |
+| [docs/TESTING.md](docs/TESTING.md) | Test levels and the five test cases | D |
+| [docs/EVALUATION.md](docs/EVALUATION.md) | Metrics and recorded results | B |
+| [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md) | Privacy, transparency, scope rules | D |
+| [docs/RISKS.md](docs/RISKS.md) | Risks and mitigations | E |
+
+## Team
+
+Roles are chosen at the M0 kickoff. Write your name and GitHub handle next to your role.
+
+| Role | Area | Member |
+| --- | --- | --- |
+| A | Planner and knowledge base | _TBD_ |
+| B | Retrieval and evaluation | _TBD_ |
+| C | Writer and model serving | _TBD_ |
+| D | Reflection and quality | _TBD_ |
+| E | Orchestration, UI and integration lead | _TBD_ |
+
+## Scope and disclaimer
+
+The research analyst is the only user. The only knowledge source is one dated snapshot of the FCAC article "Chequing accounts". Answers are **general information, not financial advice**. The system cannot give current prices at a named bank or personal investment advice, and it says so instead of guessing.

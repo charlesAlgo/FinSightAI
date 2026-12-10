@@ -1,0 +1,64 @@
+# Code owners by role (design document v2.0, section 14).
+#
+# Fill in GitHub handles at the M0 kickoff, then uncomment the lines.
+# Code owners are requested for review automatically. Note the rule in CONTRIBUTING.md:
+# the approving review must come from ANOTHER role, so a code owner reviewing their own
+# role's PR does not count.
+#
+# Role A  Planner and knowledge base        @handle-a
+# Role B  Retrieval and evaluation          @handle-b
+# Role C  Writer and model serving          @handle-c
+# Role D  Reflection and quality            @handle-d
+# Role E  Orchestration, UI, integration    @handle-e
+
+# --- Shared, frozen after M1: every role is requested (interface-change rule) ---
+# /finsight/models.py                 @handle-a @handle-b @handle-c @handle-d @handle-e
+# /finsight/state.py                  @handle-a @handle-b @handle-c @handle-d @handle-e
+# /docs/INTERFACES.md                 @handle-a @handle-b @handle-c @handle-d @handle-e
+
+# --- Role A ---
+# /finsight/agents/planner.py         @handle-a
+# /finsight/prompts/planner.md        @handle-a
+# /finsight/kb/                       @handle-a
+# /data/snapshot/                     @handle-a
+# /docs/agents/planner.md             @handle-a
+# /docs/KNOWLEDGE_BASE.md             @handle-a
+
+# --- Role B ---
+# /finsight/agents/retrieval.py       @handle-b
+# /finsight/prompts/retrieval.md      @handle-b
+# /finsight/tools/                    @handle-b
+# /eval/                              @handle-b @handle-d
+# /docs/agents/retrieval.md           @handle-b
+# /docs/EVALUATION.md                 @handle-b
+
+# --- Role C ---
+# /finsight/agents/writer.py          @handle-c
+# /finsight/prompts/writer.md         @handle-c
+# /finsight/llm/                      @handle-c
+# /notebooks/                         @handle-c
+# /docs/agents/writer.md              @handle-c
+# /docs/SETUP.md                      @handle-c
+# /docs/COST.md                       @handle-c
+
+# --- Role D ---
+# /finsight/agents/reflection.py      @handle-d
+# /finsight/prompts/reflection.md     @handle-d
+# /docs/agents/reflection.md          @handle-d
+# /docs/TESTING.md                    @handle-d
+# /docs/NFR.md                        @handle-d
+# /docs/RESPONSIBLE_AI.md             @handle-d
+
+# --- Role E ---
+# /finsight/graph.py                  @handle-e
+# /finsight/config.py                 @handle-e
+# /finsight/agents/base.py            @handle-e
+# /app/                               @handle-e
+# /.github/                           @handle-e
+# /pyproject.toml                     @handle-e
+# /README.md                          @handle-e
+# /CONTRIBUTING.md                    @handle-e
+# /CLAUDE.md                          @handle-e
+# /docs/ARCHITECTURE.md               @handle-e
+# /docs/ROADMAP.md                    @handle-e
+# /docs/RISKS.md                      @handle-e

@@ -1,0 +1,49 @@
+name: Task
+description: One unit of work from the roadmap. One issue per task.
+title: "<scope>: <short task description>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        After creating the issue, set the **milestone** (M0–M4), add the **role label** (`role-a` … `role-e`) and assign yourself.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options:
+        - A. Planner and knowledge base
+        - B. Retrieval and evaluation
+        - C. Writer and model serving
+        - D. Reflection and quality
+        - E. Orchestration, UI and integration lead
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What to build or change
+      description: Link the relevant section of the docs (for example docs/agents/retrieval.md).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How a reviewer can tell this is done. Include the tests or test cases (1–5) it must pass.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: depends
+    attributes:
+      label: Depends on
+      description: Other issues or interfaces this needs. Use stubs or the FakeLLM until they are ready.
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Special rules
+      options:
+        - label: Changes a frozen interface (models.py, state.py or docs/INTERFACES.md) — needs `interface-change`
+        - label: Changes an agent prompt — needs `prompt-change`

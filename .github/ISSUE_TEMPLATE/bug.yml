@@ -1,0 +1,40 @@
+name: Bug
+description: Something does not behave as the design or the tests say it should.
+title: "fix: <short description>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+      description: Point to the doc, routing rule, NFR or test case (1–5) that defines the expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Question asked, command run, commit SHA. Use test questions only, never a real analyst enquiry.
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Run trace or error output
+      render: text
+  - type: dropdown
+    id: env
+    attributes:
+      label: Where
+      options:
+        - GPU laptop
+        - Colab
+        - CI
+    validations:
+      required: true

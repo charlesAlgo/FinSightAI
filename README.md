@@ -79,8 +79,8 @@ Roles are chosen at the M0 kickoff. Write your name and GitHub handle next to yo
 
 | Role | Area | Member |
 | --- | --- | --- |
-| A | Planner and knowledge base | _TBD_ |
-| B | Retrieval and evaluation | _TBD_ |
+| A | Planner and knowledge base | Rostom Lamadrid |
+| B | Retrieval and evaluation | |
 | C | Writer and model serving | _TBD_ |
 | D | Reflection and quality | _TBD_ |
 | E | Orchestration, UI and integration lead | _TBD_ |

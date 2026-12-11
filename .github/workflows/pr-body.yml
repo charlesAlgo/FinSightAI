@@ -1,0 +1,44 @@
+name: PR body
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-body:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check issue is linked
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if echo "$BODY" | grep -qiE '(closes|fixes|resolves) #[0-9]+'; then
+            echo "Issue link found."
+          else
+            echo "::error::PR body must link an issue with 'Closes #N'. See CONTRIBUTING.md section 5."
+            exit 1
+          fi
+
+      - name: Check definition-of-done checklist
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Count total DoD checkboxes and checked ones
+          dod_section=$(echo "$BODY" | sed -n '/## Definition of done/,/^## /p')
+          total=$(echo "$dod_section" | grep -c '\- \[.\]' || true)
+          checked=$(echo "$dod_section" | grep -c '\- \[x\]' || true)
+
+          if [ "$total" -eq 0 ]; then
+            echo "::error::PR body must include the Definition of done checklist from the PR template. See CONTRIBUTING.md section 10."
+            exit 1
+          fi
+
+          if [ "$checked" -lt "$total" ]; then
+            echo "::warning::Not all Definition of done items are checked ($checked/$total). Please complete the checklist before merging."
+          else
+            echo "All $total checklist items checked."
+          fi

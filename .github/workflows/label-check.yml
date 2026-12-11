@@ -1,0 +1,66 @@
+name: Label check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  label-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for interface changes without label
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          frozen_files="finsight/models.py finsight/state.py docs/INTERFACES.md"
+          changed=$(git diff --name-only "$BASE_SHA"..."$HEAD_SHA" || true)
+
+          touched_frozen=false
+          for f in $frozen_files; do
+            if echo "$changed" | grep -qx "$f"; then
+              touched_frozen=true
+              echo "Frozen file changed: $f"
+            fi
+          done
+
+          if [ "$touched_frozen" = true ]; then
+            if echo ",$LABELS," | grep -q ',interface-change,'; then
+              echo "interface-change label present. OK."
+            else
+              echo "::error::This PR changes a frozen interface file (models.py, state.py, or INTERFACES.md) but is missing the 'interface-change' label. Add the label and get approval from Role E and every affected owner. See CONTRIBUTING.md section 5."
+              exit 1
+            fi
+          else
+            echo "No frozen interface files changed."
+          fi
+
+      - name: Check for prompt changes without label
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA"..."$HEAD_SHA" || true)
+
+          if echo "$changed" | grep -q '^finsight/prompts/'; then
+            echo "Prompt files changed."
+            if echo ",$LABELS," | grep -q ',prompt-change,'; then
+              echo "prompt-change label present. OK."
+            else
+              echo "::error::This PR changes files in finsight/prompts/ but is missing the 'prompt-change' label. Add the label and explain why in the PR description. See CONTRIBUTING.md section 5."
+              exit 1
+            fi
+          else
+            echo "No prompt files changed."
+          fi

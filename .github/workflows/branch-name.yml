@@ -1,0 +1,26 @@
+name: Branch name
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-name:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check branch naming convention
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          pattern='^(feat/[a-e]-[a-z0-9-]+|fix/[a-z0-9-]+|docs/[a-z0-9-]+|test/[a-z0-9-]+|chore/[a-z0-9-]+)$'
+          if [[ "$BRANCH" =~ $pattern ]]; then
+            echo "Branch name OK: $BRANCH"
+          else
+            echo "::error::Branch name must follow the convention: feat/<role>-<topic>, fix/<topic>, docs/<topic>, test/<topic>, or chore/<topic>. Role is a-e. See CONTRIBUTING.md section 3."
+            echo "Got: $BRANCH"
+            exit 1
+          fi

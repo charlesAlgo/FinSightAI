@@ -4,3 +4,4 @@
 *.jpg binary
 *.docx binary
 *.ipynb text eol=lf
+data/snapshot/chequing-accounts.html -text

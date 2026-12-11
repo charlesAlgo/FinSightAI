@@ -1,0 +1,968 @@
+[
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0000",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts",
+    "position": 0,
+    "text": "Learn about using a chequing account for day-to-day banking, like paying bills and making purchases. Chequing accounts support frequent transactions. They may include a debit card and usually don’t earn interest."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0001",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 1,
+    "text": "A chequing account is a type of bank account you use for everyday money transactions."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0002",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 2,
+    "text": "Typically, you use a chequing account to:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0003",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 3,
+    "text": "deposit your pay or other income"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0004",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 4,
+    "text": "pay bills (online, by pre-authorized debit, or by cheque)"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0005",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 5,
+    "text": "make purchases using a debit card"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0006",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 6,
+    "text": "withdraw cash from an ATM"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0007",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > What is a chequing account",
+    "position": 7,
+    "text": "transfer money to others"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0008",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions",
+    "position": 8,
+    "text": "Check your account agreement, contact your financial institution, or visit its website to learn what fees apply to different transactions."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0009",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Teller-assisted transactions",
+    "position": 9,
+    "text": "You complete teller-assisted transactions with help from a teller or bank employee, usually in a branch."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0010",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Teller-assisted transactions",
+    "position": 10,
+    "text": "Examples include:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0011",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Teller-assisted transactions",
+    "position": 11,
+    "text": "withdrawals"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0012",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Teller-assisted transactions",
+    "position": 12,
+    "text": "transfers between accounts"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0013",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Teller-assisted transactions",
+    "position": 13,
+    "text": "bill payments"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0014",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 14,
+    "text": "Self-serve transactions are ones you do without a teller."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0015",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 15,
+    "text": "Examples include:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0016",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 16,
+    "text": "withdrawals at an automated teller machine (ATM)"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0017",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 17,
+    "text": "deposits at an ATM"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0018",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 18,
+    "text": "writing cheques"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0019",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 19,
+    "text": "pre-authorized debits (automatic payments taken from your account)"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0020",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 20,
+    "text": "debit card purchases at a point of sale, for example a store"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0021",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 21,
+    "text": "transfers between accounts at an ATM, by telephone or online"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0022",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 22,
+    "text": "bill payments at an ATM, by telephone or online"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0023",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 23,
+    "text": "If possible, do your banking yourself. Phone transactions with an agent may count as teller-assisted. Check how your financial institution classifies them to avoid extra fees."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0024",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding chequing account transactions > Self-serve transactions",
+    "position": 24,
+    "text": "Learn more about ATM fees."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0025",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 25,
+    "text": "Your monthly banking fees depend on the account or package you choose."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0026",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 26,
+    "text": "When choosing a bank account, consider the total amount you may pay over time rather than focusing on a single fee. The cost of banking is often made up of several fees that can add up over time."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0027",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 27,
+    "text": "Common options include:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0028",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 28,
+    "text": "paying a set fee each month"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0029",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 29,
+    "text": "paying per transaction, also called pay-as-you-go"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0030",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 30,
+    "text": "using a low-cost or no-cost account"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0031",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options",
+    "position": 31,
+    "text": "Review your banking needs regularly. An account that suited you in the past may no longer be the best option. Check your monthly transactions, branch use and account features. Make sure you're not paying for services you don't need."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0032",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 32,
+    "text": "With a monthly fee account, you pay a set amount each month."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0033",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 33,
+    "text": "This usually includes a certain number and type of transaction."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0034",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 34,
+    "text": "If you go over what your package includes, you pay extra fees for additional transactions."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0035",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 35,
+    "text": "Some accounts waive (don’t charge) the monthly fee if you keep a minimum monthly balance."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0036",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 36,
+    "text": "Suppose your account costs $12 per month. Your financial institution may waive that fee if you keep $2,000 as a minimum balance. That might save you $144 per year."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0037",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 37,
+    "text": "Before choosing an account that requires a minimum balance, ask yourself whether you're making the best use of your money by keeping it in the account."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0038",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 38,
+    "text": "You may also get a discount if you have more than one product with the same financial institution, for example, a mortgage and a credit card."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0039",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying a set fee each month",
+    "position": 39,
+    "text": "Contact your financial institution to find out if you qualify for any discounts."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0040",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying per transaction",
+    "position": 40,
+    "text": "With a per-transaction or pay-as-you-go account, you pay a fee each time you make a transaction. These fees may add up quickly."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0041",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Paying per transaction",
+    "position": 41,
+    "text": "Before you choose this account, consider how many transactions you make each month."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0042",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Using low-cost and no-cost accounts",
+    "position": 42,
+    "text": "Some financial institutions have an agreement with the federal government to offer low-cost and no-cost accounts with basic features."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0043",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Using low-cost and no-cost accounts",
+    "position": 43,
+    "text": "A low-cost account is a bank account with a monthly fee of $4 or less. A no-cost account has the same features and services as low-cost accounts but with no monthly fee."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0044",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Using low-cost and no-cost accounts",
+    "position": 44,
+    "text": "Learn more about low-cost and no-cost bank accounts."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0045",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Knowing about fee changes",
+    "position": 45,
+    "text": "A financial institution may change service fees at any time. However, federally regulated financial institutions must tell you in advance if they increase existing fees or add new fees."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0046",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Knowing about fee changes",
+    "position": 46,
+    "text": "They must also give you a list of all service charges that apply to your account. Ask for a copy of this list."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0047",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Knowing about fee changes",
+    "position": 47,
+    "text": "If your financial institution didn’t tell you about these fee changes, you may file a complaint."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0048",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Comparing fee options > Knowing about fee changes",
+    "position": 48,
+    "text": "Learn how to file a complaint about financial products and services."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0049",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 49,
+    "text": "Your financial institution may charge you non-sufficient funds (NSF) fees. This happens when there isn’t enough money in your account to cover a transaction, such as a cheque or pre-authorized debit."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0050",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 50,
+    "text": "Make sure you know how much your financial institution will charge you for non-sufficient funds. The fees can be as high as $50."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0051",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 51,
+    "text": "If you’re dealing with a federally regulated bank or credit union , they can’t charge you:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0052",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 52,
+    "text": "more than $10 in NSF fees when your account doesn’t have enough money for a payment"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0053",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 53,
+    "text": "NSF fees more than once per account in a period of two business days"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0054",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 54,
+    "text": "NSF fees when the amount of your overdraft is less than $10"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0055",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Understanding non-sufficient funds fees",
+    "position": 55,
+    "text": "This only applies to personal deposit accounts, such as chequing or savings accounts. It doesn’t apply to business accounts."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0056",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 56,
+    "text": "Some financial institutions may charge you the full monthly fee if your balance drops below the minimum balance you need to keep."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0057",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 57,
+    "text": "Suppose your account costs $12 per month. You don’t pay this fee only if you keep $2,000 as a minimum balance. Your balance drops to $1,900 because of a $100 pre-authorized debit or cheque you made. You’ll pay the $12 that month."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0058",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 58,
+    "text": "This may happen even if your balance drops for only one day. You may also pay a fee for every transaction you make."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0059",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 59,
+    "text": "To lower your banking fees:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0060",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 60,
+    "text": "keep the minimum monthly balance required if your package waives monthly fees"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0061",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 61,
+    "text": "stay within the number of transactions included in your package"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0062",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 62,
+    "text": "use electronic and self-serve transactions (online and telephone), which usually cost less than in-branch transactions"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0063",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 63,
+    "text": "use your financial institution’s ATMs to limit extra fees for withdrawals at other institutions’ ATMs"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0064",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 64,
+    "text": "keep enough money in your account for bills and cheques to avoid NSF or overdraft protection charges"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0065",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 65,
+    "text": "To keep more money in your pocket, contact your financial institution. They can help you understand your fees or check whether your account package meets your needs."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0066",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 66,
+    "text": "To reduce ATM withdrawal fees:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0067",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 67,
+    "text": "think about how much cash you need to carry"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0068",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 68,
+    "text": "use your debit card in stores to avoid fees you may pay when withdrawing cash"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0069",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees",
+    "position": 69,
+    "text": "ask for cash back if you pay by debit at stores that offer cash back free of charge"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0070",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees > Receiving electronic alerts",
+    "position": 70,
+    "text": "Your financial institution may send you an electronic alert when your chequing or savings account is below a set amount."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0071",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees > Receiving electronic alerts",
+    "position": 71,
+    "text": "These alerts may help you manage your day-to-day finances and avoid fees. Check them as soon as you get them."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0072",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Saving money on banking fees > Receiving electronic alerts",
+    "position": 72,
+    "text": "Learn more about your right to receive electronic alerts."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0073",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs",
+    "position": 73,
+    "text": "Before you compare chequing accounts, think about:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0074",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs",
+    "position": 74,
+    "text": "the services and transactions you’ll use"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0075",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs",
+    "position": 75,
+    "text": "how you want to access the money in your account"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0076",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs",
+    "position": 76,
+    "text": "how often you’ll access the money in your account"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0077",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs",
+    "position": 77,
+    "text": "Track how you use your account Count how often you bank Note where you bank List the features you need Tip"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0078",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account",
+    "position": 78,
+    "text": "Check how you use your account each month. Use what you learn to find the right chequing account."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0079",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 79,
+    "text": "Start by estimating how many transactions you usually make in a month."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0080",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 80,
+    "text": "Use your statements and count how often you do things like:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0081",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 81,
+    "text": "cash withdrawals"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0082",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 82,
+    "text": "bill payments online, by cheque, over the phone or in person at a branch"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0083",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 83,
+    "text": "debit card purchases"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0084",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 84,
+    "text": "electronic transfers"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0085",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 85,
+    "text": "pre-authorized debits"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0086",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 86,
+    "text": "pre-authorized transfers to a savings account, such as a Tax-Free Savings Account (TFSA)"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0087",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 87,
+    "text": "Adding these up may help you choose a package with the right number of transactions."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0088",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Count how often you bank",
+    "position": 88,
+    "text": "If you make only a few transactions each month, you may not need a package with unlimited transactions."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0089",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Note where you bank",
+    "position": 89,
+    "text": "Track how many transactions you do at ATMs, online, by telephone and in branch."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0090",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Note where you bank",
+    "position": 90,
+    "text": "Use what you learn to narrow your options."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0091",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Note where you bank",
+    "position": 91,
+    "text": "If you mostly:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0092",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Note where you bank",
+    "position": 92,
+    "text": "use ATMs, find a financial institution with ATMs in places you use regularly"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0093",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Note where you bank",
+    "position": 93,
+    "text": "use online or mobile banking, check what options the institution offers"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0094",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > Note where you bank",
+    "position": 94,
+    "text": "bank in branch, find branches in your area and business hours that fit your schedule"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0095",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 95,
+    "text": "Paying extra for a service you use regularly may be costly."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0096",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 96,
+    "text": "Check how often you need services that may cost extra, including:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0097",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 97,
+    "text": "electronic transfers"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0098",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 98,
+    "text": "personalized cheques"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0099",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 99,
+    "text": "overdraft protection"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0100",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 100,
+    "text": "safety deposit boxes"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0101",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 101,
+    "text": "money orders"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0102",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 102,
+    "text": "Choose what matters to you. Look for a chequing account that includes the services you use most in the monthly fee. If not, shop around for discounts elsewhere."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0103",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 103,
+    "text": "You may also choose to pay more for features you find helpful, including:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0104",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 104,
+    "text": "an online spending tracker"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0105",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 105,
+    "text": "email alerts if you or someone else withdraws money from your account"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0106",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 106,
+    "text": "no annual fee on a credit card"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0107",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Track how you use your account > List the features you need",
+    "position": 107,
+    "text": "Compare fees and features"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0108",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 108,
+    "text": "Once you know what you need, compare what it will cost."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0109",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 109,
+    "text": "Start with low-cost or no-cost accounts and check if they meet your needs. These may work well if you make very few transactions or don’t need many extra services."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0110",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 110,
+    "text": "Compare whether it would cost less to pay:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0111",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 111,
+    "text": "a fixed monthly fee for a package with unlimited or a set number of transactions"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0112",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 112,
+    "text": "for each transaction"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0113",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 113,
+    "text": "Use the Account Comparison Tool to compare features for different chequing and savings accounts"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0114",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Compare fees and features",
+    "position": 114,
+    "text": "Choose an account Tip"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0115",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 115,
+    "text": "Before you choose an account, check what’s included and what you’ll pay."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0116",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 116,
+    "text": "Ask about:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0117",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 117,
+    "text": "fees and what’s included"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0118",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 118,
+    "text": "monthly fees"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0119",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 119,
+    "text": "number and types of transactions included"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0120",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 120,
+    "text": "extra fees for certain transactions, such as teller-assisted"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0121",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 121,
+    "text": "fees if you go over the monthly transaction limit"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0122",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 122,
+    "text": "how to pay less"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0123",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 123,
+    "text": "ways to reduce or waive fees by keeping a certain balance"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0124",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 124,
+    "text": "discounts if you have other products with the same financial institution"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0125",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 125,
+    "text": "discounts if you’re a youth, senior, newcomer, student or a person living with a disability"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0126",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 126,
+    "text": "ATM costs"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0127",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 127,
+    "text": "extra fees if you use another financial institution’s ATM"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0128",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 128,
+    "text": "overdraft costs"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0129",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 129,
+    "text": "fees if you go into overdraft"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0130",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 130,
+    "text": "the interest rate if you go into overdraft"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0131",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 131,
+    "text": "Overdraft protection may help ensure that a pre-authorized debit is processed even if there isn't enough money in your account."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0132",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 132,
+    "text": "Before choosing overdraft protection, review all applicable fees and interest charges. In some situations, overdraft protection may cost less than a declined payment and the fees that can result from it."
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0133",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 133,
+    "text": "Choose based on what matters most to you, such as:"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0134",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 134,
+    "text": "cost"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0135",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 135,
+    "text": "customer support options, for example, in branch, ATM, phone or online"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0136",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 136,
+    "text": "ease of use"
+  },
+  {
+    "chunk_id": "fcac-chequing-5a3c187023b043c7-0137",
+    "version_id": "fcac-chequing-5a3c187023b043c7",
+    "heading": "Chequing accounts > Finding a chequing account that fits your needs > Choose an account",
+    "position": 137,
+    "text": "Your needs change over time. Compare your account with similar chequing accounts before you decide. You may find lower fees or no monthly fees at all."
+  }
+]

@@ -9,9 +9,9 @@
 | Publisher | Financial Consumer Agency of Canada (FCAC) |
 | Article | "Chequing accounts" |
 | Snapshot | One captured, dated version. All citations point to it |
-| Snapshot URL | _TBD (Role A)_ |
-| Fetch date | _TBD (Role A)_ |
-| Content hash | _TBD (Role A)_ |
+| Snapshot URL | "https://www.canada.ca/en/financial-consumer-agency/services/banking/bank-accounts/chequing-accounts.html" |
+| Fetch date | "2026-12-10T05:09:24.826870Z" |
+| Content hash | "5a3c187023b043c7c6269146555e5b8b056ce9a944b840b7aa92410453140ff3" |
 
 Pinning one snapshot keeps chunk citations stable through every revision in a run, and makes the evidence easy to inspect. The cost is narrow coverage and no current prices ([DECISIONS.md](DECISIONS.md), ADR-008).
 
@@ -67,5 +67,22 @@ Changing the snapshot changes every chunk ID that tests and labels depend on. Af
 
 ## 5. Open decisions (Role A, at M1)
 
-- Chunking rule (size, and how headings are split).
-- Whether the SQLite file is committed or built locally from `data/snapshot/`. The `.gitignore` currently ignores `*.db` and `*.sqlite`.
+## 5. Build the knowledge base locally
+
+From the repository root, with the project dependencies installed, run:
+
+```bash
+python -m finsight.kb.ingest
+```
+
+Expected output: `Verified 138 passages in data/finsight.sqlite`
+
+The repository includes the captured HTML, snapshot metadata, and ordered passages
+in `data/snapshot/`. Each teammate builds their own SQLite database locally.
+Running the command again verifies the active snapshot and its passages against
+the pinned JSON files.
+
+The extractor creates one passage per nonempty paragraph or list item and
+preserves its heading path. Each passage ID combines the snapshot version ID
+with its zero-based position. The extractor skips the table of contents,
+related links, and page details.

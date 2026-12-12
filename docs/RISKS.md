@@ -1,6 +1,6 @@
 # Risks and mitigations
 
-**Owner:** Role E · **Source:** design document v2.0, section 17
+**Owner:** Amaru Livermore (Role E) · **Source:** design document v2.0, section 17
 
 Review this list at each evening integration check. If a risk happens, open an issue, label it with the owner's role, and link it here.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Owner:** Role E · **Source:** design document v2.0, section 13
+**Owner:** Amaru Livermore (Role E) · **Source:** design document v2.0, section 13
 
 All building finishes on **Saturday 12 December 2026**. **Sunday 13 December** is only for testing, results and documentation. Each milestone has exit criteria. If they are not met, the team uses the [cut list](#cut-list).
 
@@ -55,7 +55,7 @@ Each milestone is a GitHub milestone. Every issue belongs to one of them.
 ## Daily rhythm (10 to 12 December)
 
 - Everyone reviews at least one pull request a day from another role.
-- **Evening integration check** (Role E, 15 minutes): pull `main`, run all test cases, post the list of blockers.
+- **Evening integration check** (Amaru, Role E, 15 minutes): pull `main`, run all test cases, post the list of blockers.
 
 ## Cut list
 
@@ -66,7 +66,7 @@ Cut in this order, and only as far as needed. Each cut keeps the system working.
 3. Drop the reviewer-to-retrieval loop and keep the reviewer-to-writer loop. Report missing evidence as a limitation.
 4. Use Colab only for the final evaluation run, not for development.
 
-Role E decides when to cut and records it as an issue in the current milestone.
+Amaru (Role E) decides when to cut and records it as an issue in the current milestone.
 
 ## Future work (after v2.0)
 

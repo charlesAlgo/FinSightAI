@@ -1,6 +1,6 @@
 # Writer Agent
 
-**Owner:** Role C · **Code:** `finsight/agents/writer.py` · **Prompt:** `finsight/prompts/writer.md` · **Source:** design document v2.0, section 5.3
+**Owner:** Nicholas Gacia (Role C) · **Code:** `finsight/agents/writer.py` · **Prompt:** `finsight/prompts/writer.md` · **Source:** design document v2.0, section 5.3
 
 ## Job
 
@@ -39,4 +39,4 @@ When the reviewer finds issues other than missing evidence and `revision_count <
 
 ## Notes
 
-_Role C: add prompt notes and the measured token counts and latency here._
+_Nicholas (Role C): add prompt notes and the measured token counts and latency here._

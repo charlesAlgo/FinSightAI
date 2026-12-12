@@ -1,6 +1,6 @@
 # Retrieval Agent
 
-**Owner:** Role B · **Code:** `finsight/agents/retrieval.py`, `finsight/tools/search.py` · **Prompt:** `finsight/prompts/retrieval.md` · **Source:** design document v2.0, section 5.2
+**Owner:** Charles Shalua (Role B) · **Code:** `finsight/agents/retrieval.py`, `finsight/tools/search.py` · **Prompt:** `finsight/prompts/retrieval.md` · **Source:** design document v2.0, section 5.2
 
 ## Job
 
@@ -48,7 +48,7 @@ When the reviewer reports `MISSING_EVIDENCE` and `retrieval_count < 1`, the grap
 | Evidence cap of 8 and facet tagging | Unit |
 | Second pass searches only missing facets and appends | Unit |
 | Recall@3 with and without query rewriting | Evaluation (see [EVALUATION.md](../EVALUATION.md)) |
-| Case 4: re-retrieval recovers the removed passage | Integration (with Role E) |
+| Case 4: re-retrieval recovers the removed passage | Integration (with Amaru, Role E) |
 
 ## Cut-list note
 
@@ -56,4 +56,4 @@ If the team falls behind, the **first** item on the cut list drops the relevance
 
 ## Notes
 
-_Role B: add query-rewrite prompt notes and measured Recall@3 here._
+_Charles (Role B): add query-rewrite prompt notes and measured Recall@3 here._

@@ -1,6 +1,6 @@
 # Reflection Agent
 
-**Owner:** Role D · **Code:** `finsight/agents/reflection.py` · **Prompt:** `finsight/prompts/reflection.md` · **Source:** design document v2.0, section 5.4
+**Owner:** Rananjay Chauhan (Role D) · **Code:** `finsight/agents/reflection.py` · **Prompt:** `finsight/prompts/reflection.md` · **Source:** design document v2.0, section 5.4
 
 ## Job
 
@@ -41,4 +41,4 @@ When the limits are reached, the run ends in `limitation`. Only the claims in `s
 
 ## Notes
 
-_Role D: add prompt notes and the measured false-approval rate here._
+_Rananjay (Role D): add prompt notes and the measured false-approval rate here._

@@ -1,8 +1,8 @@
 # Non-functional requirements
 
-**Owner:** Role D · **Source:** design document v2.0, section 12
+**Owner:** Rananjay Chauhan (Role D) · **Source:** design document v2.0, section 12
 
-Each requirement has a target and a way to check it. Role D records the results on Day 4 (Sunday 13 December) in the **Result** column.
+Each requirement has a target and a way to check it. Rananjay (Role D) records the results on Day 4 (Sunday 13 December) in the **Result** column.
 
 | ID | Category | Requirement and target | How we check it | Result |
 | --- | --- | --- | --- | --- |

@@ -1,15 +1,15 @@
 # Testing
 
-**Owner:** Role D · **Source:** design document v2.0, sections 16.1 and 16.2
+**Owner:** Rananjay Chauhan (Role D) · **Source:** design document v2.0, sections 16.1 and 16.2
 
 ## 1. Test levels
 
 | Level | What is tested | Owner |
 | --- | --- | --- |
 | Unit | Routers (every row of the routing table), each agent with a `FakeLLM`, search ranking and tie-breaks, JSON repair | Each module's owner |
-| Integration | The full graph with the real model on the five test cases below | Role E |
-| Evaluation | Recall@3, groundedness, facet coverage, reviewer false approvals, latency | Roles B and D (see [EVALUATION.md](EVALUATION.md)) |
-| Human audit | A team member checks held-out answers claim by claim | Role D, with one other member |
+| Integration | The full graph with the real model on the five test cases below | Amaru Livermore (Role E) |
+| Evaluation | Recall@3, groundedness, facet coverage, reviewer false approvals, latency | Charles Shalua (Role B) and Rananjay Chauhan (Role D) (see [EVALUATION.md](EVALUATION.md)) |
+| Human audit | A team member checks held-out answers claim by claim | Rananjay Chauhan (Role D), with one other member |
 
 ## 2. How tests run
 

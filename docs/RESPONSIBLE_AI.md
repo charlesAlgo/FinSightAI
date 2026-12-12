@@ -1,6 +1,6 @@
 # Responsible AI
 
-**Owner:** Role D · **Source:** design document v2.0, NFR-06, NFR-10 and the scope rules in section 5.1
+**Owner:** Rananjay Chauhan (Role D) · **Source:** design document v2.0, NFR-06, NFR-10 and the scope rules in section 5.1
 
 ## 1. Who the system is for
 

@@ -1,6 +1,6 @@
 # Planner Agent
 
-**Owner:** Role A · **Code:** `finsight/agents/planner.py` · **Prompt:** `finsight/prompts/planner.md` · **Source:** design document v2.0, section 5.1
+**Owner:** Rostom Lamadrid (Role A) · **Code:** `finsight/agents/planner.py` · **Prompt:** `finsight/prompts/planner.md` · **Source:** design document v2.0, section 5.1
 
 ## Job
 
@@ -49,4 +49,4 @@ Record the reason for every prompt change in the pull request, and label it `pro
 
 ## Notes
 
-_Role A: add prompt design notes, known failure modes and measured behaviour here as the agent is built._
+_Rostom (Role A): add prompt design notes, known failure modes and measured behaviour here as the agent is built._

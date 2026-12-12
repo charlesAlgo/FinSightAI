@@ -1,6 +1,6 @@
 # Architecture
 
-**Owner:** Role E · **Source:** design document v2.0, sections 4 and 6
+**Owner:** Amaru Livermore (Role E) · **Source:** design document v2.0, sections 4 and 6
 
 ## 1. Layers
 

@@ -1,6 +1,6 @@
 # Knowledge base
 
-**Owner:** Role A · **Code:** `finsight/kb/ingest.py`, `finsight/kb/store.py`, `data/snapshot/` · **Source:** design document v2.0, sections 4 (ingestion) and 8.1
+**Owner:** Rostom Lamadrid (Role A) · **Code:** `finsight/kb/ingest.py`, `finsight/kb/store.py`, `data/snapshot/` · **Source:** design document v2.0, sections 4 (ingestion) and 8.1
 
 ## 1. Source
 
@@ -61,11 +61,11 @@ Headings relevant to fee comparisons include "Count how often you bank" and "Com
 
 Changing the snapshot changes every chunk ID that tests and labels depend on. After M1, a new snapshot needs:
 
-- a pull request from Role A, approved by Role B (search index and `eval/labels.json`) and Role E;
+- a pull request from Rostom (Role A), approved by Charles (Role B, search index and `eval/labels.json`) and Amaru (Role E);
 - `PassageSearch.rebuild(version_id)` on the new version;
 - relabelling `eval/labels.json` if chunk IDs moved.
 
-## 5. Open decisions (Role A, at M1)
+## 5. Open decisions (Rostom, Role A, at M1)
 
 ## 5. Build the knowledge base locally
 

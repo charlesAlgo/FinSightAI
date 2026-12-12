@@ -1,6 +1,6 @@
 # Evaluation
 
-**Owner:** Role B (with Role D) · **Code:** `eval/run_eval.py`, `eval/labels.json`, `eval/defective_drafts.json` · **Source:** design document v2.0, section 16.3
+**Owner:** Charles Shalua (Role B, with Rananjay, Role D) · **Code:** `eval/run_eval.py`, `eval/labels.json`, `eval/defective_drafts.json` · **Source:** design document v2.0, section 16.3
 
 ## 1. Metrics
 
@@ -24,7 +24,7 @@
 python eval/run_eval.py
 ```
 
-_Role B: document the command-line options and output format once `run_eval.py` is merged._
+_Charles (Role B): document the command-line options and output format once `run_eval.py` is merged._
 
 The full evaluation runs on the GPU laptop. Colab is only a backup.
 
@@ -60,4 +60,4 @@ _Recorded on Sunday 13 December 2026, against tag `v2.0-rc`._
 
 ### Human audit
 
-_Role D and one other member: list each held-out answer, claim by claim, with supported / not supported._
+_Rananjay (Role D) and one other member: list each held-out answer, claim by claim, with supported / not supported._

@@ -1,6 +1,6 @@
 # Cost
 
-**Owner:** Role C · **Source:** design document v2.0, section 11
+**Owner:** Nicholas Gacia (Role C) · **Source:** design document v2.0, section 11
 
 ## 1. Money
 
@@ -17,7 +17,7 @@ The system can be built and run at no cost. Every component is open source and r
 
 ## 2. Compute per question
 
-> These are **planning estimates**. Role C measures real numbers on Day 1 and replaces them.
+> These are **planning estimates**. Nicholas (Role C) measures real numbers on Day 1 and replaces them.
 
 | Step | Calls | Input tokens (est.) | Output tokens (est.) | Measured |
 | --- | --- | --- | --- | --- |

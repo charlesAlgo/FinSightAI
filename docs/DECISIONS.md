@@ -9,7 +9,7 @@ Template for new records:
 ```markdown
 ## ADR-0NN: <decision>
 - Status: Proposed | Accepted | Superseded by ADR-0NN
-- Owner: Role <X>
+- Owner: <Name> (Role <X>)
 - Date: YYYY-MM-DD
 ### Context
 ### Decision
@@ -20,7 +20,7 @@ Template for new records:
 
 ## ADR-001: Four agents instead of two
 
-- **Status:** Proposed · **Owner:** Role E · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Amaru Livermore (Role E) · **Date:** 2026-12-09
 - **Context:** Version 1 used a single Banking Research Agent to search, draft and revise, plus a Reflection Agent. Facets were mentioned but never defined, so the reviewer had no checklist.
 - **Decision:** Split the work across Planner, Retrieval, Writer and Reflection agents.
 - **Gain:** One clear job per agent; a facet checklist; query rewriting.
@@ -29,7 +29,7 @@ Template for new records:
 
 ## ADR-002: LangGraph instead of a plain Python driver
 
-- **Status:** Proposed · **Owner:** Role E · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Amaru Livermore (Role E) · **Date:** 2026-12-09
 - **Context:** Version 1's fixed route could not loop back to earlier steps.
 - **Decision:** Run the agents as nodes in a LangGraph `StateGraph` with conditional edges.
 - **Gain:** Loops become edges; typed state; the graph is easy to draw and test.
@@ -38,7 +38,7 @@ Template for new records:
 
 ## ADR-003: Loop back to retrieval
 
-- **Status:** Proposed · **Owner:** Role E (with Roles B and D) · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Amaru Livermore (Role E, with Charles Role B and Rananjay Role D) · **Date:** 2026-12-09
 - **Context:** Version 1 could only rewrite with the same three passages, so it could not recover a passage the first search missed.
 - **Decision:** When the reviewer reports `MISSING_EVIDENCE`, return to Retrieval for the missing facets only.
 - **Gain:** Recovers passages that the first search missed.
@@ -47,7 +47,7 @@ Template for new records:
 
 ## ADR-004: TF-IDF plus query rewriting, no embeddings
 
-- **Status:** Proposed · **Owner:** Role B · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Charles Shalua (Role B) · **Date:** 2026-12-09
 - **Decision:** Keep scikit-learn TF-IDF with cosine similarity. Add per-facet query rewriting in FCAC wording.
 - **Gain:** Reproducible, fast, no second model.
 - **Cost:** Rewrite quality depends on a 7B model.
@@ -55,7 +55,7 @@ Template for new records:
 
 ## ADR-005: One local model for all agents
 
-- **Status:** Proposed · **Owner:** Role C (with Role D) · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Nicholas Gacia (Role C, with Rananjay Role D) · **Date:** 2026-12-09
 - **Decision:** All four agents use Qwen2.5-7B-Instruct (4-bit) through one Ollama server and one `LLMClient`.
 - **Gain:** One install, low memory, and enquiries stay on the machine.
 - **Cost:** Shared blind spots: the reviewer may agree with the writer's mistakes.
@@ -63,7 +63,7 @@ Template for new records:
 
 ## ADR-006: JSON outputs checked by Pydantic
 
-- **Status:** Proposed · **Owner:** Role C · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Nicholas Gacia (Role C) · **Date:** 2026-12-09
 - **Decision:** Every agent returns JSON, which is validated against a Pydantic v2 schema before it enters the state.
 - **Gain:** Routers stay simple and reliable.
 - **Cost:** 7B models sometimes break JSON.
@@ -71,7 +71,7 @@ Template for new records:
 
 ## ADR-007: Evidence capped at 8 passages
 
-- **Status:** Proposed · **Owner:** Role B · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Charles Shalua (Role B) · **Date:** 2026-12-09
 - **Decision:** The evidence packet holds at most 8 passages, each tagged with its facet.
 - **Gain:** The reviewer's context stays small and checkable.
 - **Cost:** Broad questions may lose some evidence.
@@ -79,7 +79,7 @@ Template for new records:
 
 ## ADR-008: One pinned FCAC snapshot
 
-- **Status:** Proposed · **Owner:** Role A · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Rostom Lamadrid (Role A) · **Date:** 2026-12-09
 - **Decision:** The only source is one dated snapshot of the FCAC article "Chequing accounts".
 - **Gain:** Stable citations; easy to inspect.
 - **Cost:** Narrow coverage; no current prices.
@@ -87,7 +87,7 @@ Template for new records:
 
 ## ADR-009: State kept in memory only
 
-- **Status:** Proposed · **Owner:** Role E · **Date:** 2026-12-09
+- **Status:** Proposed · **Owner:** Amaru Livermore (Role E) · **Date:** 2026-12-09
 - **Decision:** Run state lives in LangGraph's `InMemorySaver`. Nothing about a run is written to disk.
 - **Gain:** Analyst questions are not stored (NFR-06).
 - **Cost:** No history between sessions; a crash loses the run.

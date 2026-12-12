@@ -1,6 +1,6 @@
 # Setup
 
-**Owner:** Role C · **Source:** design document v2.0, sections 9 and 11.2
+**Owner:** Nicholas Gacia (Role C) · **Source:** design document v2.0, sections 9 and 11.2
 
 FinSight AI runs on two kinds of machine with the same code: the **GPU laptop** (main machine for development and the demo) and **Google Colab** (backup GPU for evaluation). Only `LLM_BASE_URL` changes between them (NFR-12).
 
@@ -56,16 +56,16 @@ ruff check . && pytest
    MODEL_NAME=qwen2.5:7b-instruct
    ```
 
-**Context window.** The design assumes an 8k context. Ollama's default context window may be smaller. Role C sets it explicitly (for example with a Modelfile containing `PARAMETER num_ctx 8192`) and records the chosen value here.
+**Context window.** The design assumes an 8k context. Ollama's default context window may be smaller. Nicholas (Role C) sets it explicitly (for example with a Modelfile containing `PARAMETER num_ctx 8192`) and records the chosen value here.
 
 ## 4. Colab (backup GPU)
 
-The notebook `notebooks/colab_ollama.ipynb` (Role C, M1) installs Ollama in a Colab GPU runtime, pulls the same model and runs the evaluation. Only `LLM_BASE_URL` changes.
+The notebook `notebooks/colab_ollama.ipynb` (Nicholas, Role C, M1) installs Ollama in a Colab GPU runtime, pulls the same model and runs the evaluation. Only `LLM_BASE_URL` changes.
 
 - Use Colab for **test questions only**. Real analyst enquiries run only on the local machine (NFR-06).
 - A GPU is not guaranteed on the free tier, and sessions time out. Keep the laptop as the primary machine.
 
-_Role C: add the exact notebook steps once the notebook is merged._
+_Nicholas (Role C): add the exact notebook steps once the notebook is merged._
 
 ## 5. Run the app
 
@@ -86,4 +86,4 @@ pytest -m llm          # tests that need the real model running
 
 ## 7. Troubleshooting
 
-_Role C: record problems found during setup (GPU memory, driver versions, Ollama on Windows) and their fixes here._
+_Nicholas (Role C): record problems found during setup (GPU memory, driver versions, Ollama on Windows) and their fixes here._

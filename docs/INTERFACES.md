@@ -1,8 +1,8 @@
 # Interfaces and classes
 
-**Owner:** Role E · **Source:** design document v2.0, sections 7 and 8
+**Owner:** Amaru Livermore (Role E) · **Source:** design document v2.0, sections 7 and 8
 
-> **Freeze rule.** The interfaces on this page and the schemas in `finsight/models.py` and `finsight/state.py` are **frozen at the end of Milestone 1** (Thursday 10 December). Any later change needs a pull request labelled `interface-change`, approved by the integration lead (Role E) **and** by every owner who uses that interface. See [CONTRIBUTING.md](../CONTRIBUTING.md#special-pull-requests).
+> **Freeze rule.** The interfaces on this page and the schemas in `finsight/models.py` and `finsight/state.py` are **frozen at the end of Milestone 1** (Thursday 10 December). Any later change needs a pull request labelled `interface-change`, approved by the integration lead (Amaru, Role E) **and** by every owner who uses that interface. See [CONTRIBUTING.md](../CONTRIBUTING.md#special-pull-requests).
 
 ## 1. Components
 

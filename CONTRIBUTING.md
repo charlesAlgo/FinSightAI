@@ -1,6 +1,6 @@
 # Contributing to FinSight AI
 
-**Owner:** Role E (integration lead) · **Source:** design document v2.0, sections 14.1 and 15
+**Owner:** Amaru Livermore (Role E, integration lead) · **Source:** design document v2.0, sections 14.1 and 15
 
 This is how Team 3 works in this repository. The rules are enforced on GitHub where possible. Where they can't be, the integration lead checks them.
 
@@ -38,7 +38,7 @@ Issue  →  Branch  →  Commits  →  Pull request  →  CI + review  →  Squa
 
 Branches are deleted automatically after merge.
 
-Your branch does **not** have to be up to date with `main` to merge. Approvals are dismissed whenever new commits are pushed, so requiring up-to-date branches as well would force a re-review after every merge to `main`. Instead, CI runs again on `main` after every merge, and Role E checks `main` every evening. If `main` has changed files you touch, update your branch before asking for review.
+Your branch does **not** have to be up to date with `main` to merge. Approvals are dismissed whenever new commits are pushed, so requiring up-to-date branches as well would force a re-review after every merge to `main`. Instead, CI runs again on `main` after every merge, and Amaru (Role E) checks `main` every evening. If `main` has changed files you touch, update your branch before asking for review.
 
 ## 3. Branch names
 
@@ -85,7 +85,7 @@ The squash merge turns the **PR title** into the commit on `main`, so the PR tit
 
 | Kind | Label | Extra rule |
 | --- | --- | --- |
-| Change to a frozen interface (`finsight/models.py`, `finsight/state.py` or any contract in [docs/INTERFACES.md](docs/INTERFACES.md)) after M1 | `interface-change` | Needs approval from **Role E and every owner who uses that interface**, not just one reviewer. Explain why and list the affected modules. |
+| Change to a frozen interface (`finsight/models.py`, `finsight/state.py` or any contract in [docs/INTERFACES.md](docs/INTERFACES.md)) after M1 | `interface-change` | Needs approval from **Amaru (Role E) and every owner who uses that interface**, not just one reviewer. Explain why and list the affected modules. |
 | Change to a prompt in `finsight/prompts/` | `prompt-change` | Record **why** in the PR description. Prompt changes affect other agents. Include a before/after example output when you can. |
 | After the code freeze (Sat 12 Dec, 9:00 PM) | — | Bug fixes and docs only. No new features. |
 
@@ -104,8 +104,8 @@ The squash merge turns the **PR title** into the commit on `main`, so the PR tit
 
 ## 7. Merging
 
-- **Role E (integration lead) merges** approved, green pull requests. The design (section 14) gives "merges and release tags" to Role E, so one person knows what reached `main` and in what order.
-- So Role E does not become a bottleneck: if Role E has not merged an approved, green PR within about two hours during the build window, the author may squash-merge it and tell Role E. This does not apply to `interface-change` PRs. Only Role E merges those.
+- **Amaru (Role E, integration lead) merges** approved, green pull requests. The design (section 14) gives "merges and release tags" to Role E, so one person knows what reached `main` and in what order.
+- So Amaru does not become a bottleneck: if Role E has not merged an approved, green PR within about two hours during the build window, the author may squash-merge it and tell Amaru. This does not apply to `interface-change` PRs. Only Amaru (Role E) merges those.
 - Always use **Squash and merge**, and check that the final commit title follows section 4.
 - After a merge, everyone working on a branch that touches the same files should update it from `main`.
 
@@ -153,14 +153,14 @@ A task is done when **all** of these are true:
 
 ## 11. Shared team rules
 
-- Roles A to D build against the frozen interfaces and use stubs or the `FakeLLM` until the real parts are ready.
-- **Evening integration check** (Role E, 15 minutes, 10 to 12 December): pull `main`, run all test cases, post the list of blockers.
+- Rostom, Charles, Nicholas, and Rananjay (Roles A–D) build against the frozen interfaces and use stubs or the `FakeLLM` until the real parts are ready.
+- **Evening integration check** (Amaru, Role E, 15 minutes, 10 to 12 December): pull `main`, run all test cases, post the list of blockers.
 - Anyone who changes a prompt records the reason in the pull request.
 - Every role owns code, its tests and its Markdown documents. Nobody only writes documents.
 
 ## 12. Releases
 
-Role E creates the release tags on `main`:
+Amaru (Role E) creates the release tags on `main`:
 
 | Tag | When |
 | --- | --- |
@@ -177,10 +177,10 @@ git push origin v2.0-rc
 
 | Role | Builds | Tests and evaluation | Documents |
 | --- | --- | --- | --- |
-| **A. Planner and knowledge base** | `agents/planner.py` and prompt; facet schema and scope rules; `kb/ingest.py`; `kb/store.py`; the FCAC snapshot | Planner unit tests; Case 5 (out of scope) | `docs/agents/planner.md`, `docs/KNOWLEDGE_BASE.md` |
-| **B. Retrieval and evaluation** | `agents/retrieval.py` and prompts; `tools/search.py` (TF-IDF); evidence cap | Labelled relevant chunks; `eval/run_eval.py`; Recall@3 with and without rewriting | `docs/agents/retrieval.md`, `docs/EVALUATION.md` |
-| **C. Writer and model serving** | `agents/writer.py` and prompt; `llm/client.py`; Ollama setup on the laptop; Colab notebook; JSON repair | Writer unit tests; Case 1; latency measurements | `docs/agents/writer.md`, `docs/SETUP.md`, `docs/COST.md` |
-| **D. Reflection and quality** | `agents/reflection.py` and prompt; issue types; verdict schema | Seeded defective drafts; Cases 2 and 3; reviewer false-approval rate; NFR results table | `docs/agents/reflection.md`, `docs/TESTING.md`, `docs/NFR.md`, `docs/RESPONSIBLE_AI.md` |
-| **E. Orchestration, UI and integration lead** | `state.py`; `graph.py` (nodes, routers, limits, checkpointer); release and limitation nodes; Streamlit app | Router unit tests; Case 4; end-to-end runs; merges and release tags | `README.md`, `docs/ARCHITECTURE.md`, `docs/INTERFACES.md`, `CONTRIBUTING.md`, `docs/ROADMAP.md`, `docs/RISKS.md` |
+| **A. Rostom Lamadrid — Planner and knowledge base** | `agents/planner.py` and prompt; facet schema and scope rules; `kb/ingest.py`; `kb/store.py`; the FCAC snapshot | Planner unit tests; Case 5 (out of scope) | `docs/agents/planner.md`, `docs/KNOWLEDGE_BASE.md` |
+| **B. Charles Shalua — Retrieval and evaluation** | `agents/retrieval.py` and prompts; `tools/search.py` (TF-IDF); evidence cap | Labelled relevant chunks; `eval/run_eval.py`; Recall@3 with and without rewriting | `docs/agents/retrieval.md`, `docs/EVALUATION.md` |
+| **C. Nicholas Gacia — Writer and model serving** | `agents/writer.py` and prompt; `llm/client.py`; Ollama setup on the laptop; Colab notebook; JSON repair | Writer unit tests; Case 1; latency measurements | `docs/agents/writer.md`, `docs/SETUP.md`, `docs/COST.md` |
+| **D. Rananjay Chauhan — Reflection and quality** | `agents/reflection.py` and prompt; issue types; verdict schema | Seeded defective drafts; Cases 2 and 3; reviewer false-approval rate; NFR results table | `docs/agents/reflection.md`, `docs/TESTING.md`, `docs/NFR.md`, `docs/RESPONSIBLE_AI.md` |
+| **E. Amaru Livermore — Orchestration, UI and integration lead** | `state.py`; `graph.py` (nodes, routers, limits, checkpointer); release and limitation nodes; Streamlit app | Router unit tests; Case 4; end-to-end runs; merges and release tags | `README.md`, `docs/ARCHITECTURE.md`, `docs/INTERFACES.md`, `CONTRIBUTING.md`, `docs/ROADMAP.md`, `docs/RISKS.md` |
 
 Code owners for each path are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS). Fill in GitHub handles once roles are chosen.

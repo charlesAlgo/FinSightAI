@@ -20,5 +20,5 @@ class PlanUpdate(TypedDict):
 
 class BaseAgent(ABC):
     @abstractmethod
-    def run(self, state: PlannerState) -> dict:
+    def run(self, state: dict) -> dict:
         """Return a partial graph-state update."""

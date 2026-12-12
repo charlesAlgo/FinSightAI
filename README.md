@@ -2,7 +2,7 @@
 
 **Financial insights powered by AI.** FinSight AI is a four-agent research assistant built on LangGraph. A research analyst asks a banking question, such as how to compare two chequing accounts. The system answers from a saved snapshot of the Financial Consumer Agency of Canada (FCAC) article "Chequing accounts". Every factual claim cites the passage it was written from, and a second agent checks the claim before release.
 
-> Status: **v2.0 in development** (Team 3). Feature freeze is Saturday 12 December 2026. Testing and documentation are on Sunday 13 December 2026. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> Status: **v2.0 in development** (Team 3). M1 and M2 foundations complete — agents, search, and graph passing CI. Parts C–E in progress. Feature freeze is Saturday 12 December 2026. See [docs/ROADMAP.md](docs/ROADMAP.md) and [#10](https://github.com/charlesAlgo/FinSightAI/issues/10) for remaining work.
 
 ## What version 2 does
 
@@ -78,13 +78,13 @@ streamlit run app/streamlit_app.py
 
 Roles are chosen at the M0 kickoff. Write your name and GitHub handle next to your role.
 
-| Role | Area | Member |
-| --- | --- | --- |
-| A | Planner and knowledge base | _TBD_ |
-| B | Retrieval and evaluation | _TBD_ |
-| C | Writer and model serving | _TBD_ |
-| D | Reflection and quality | _TBD_ |
-| E | Orchestration, UI and integration lead | _TBD_ |
+| Role | Area | Member | GitHub |
+| --- | --- | --- | --- |
+| A | Planner and knowledge base | Rostom Lamadrid | @rostomiii |
+| B | Retrieval and evaluation | Charles Shalua | @charlesAlgo |
+| C | Writer and model serving | Nicholas Gacia | @Nickychangua |
+| D | Reflection and quality | Rananjay Chauhan | @Rananjay |
+| E | Orchestration, UI and integration lead | Amaru Livermore | @MarsC0-Z |
 
 ## Scope and disclaimer
 

@@ -83,7 +83,7 @@ Roles are chosen at the M0 kickoff. Write your name and GitHub handle next to yo
 | B | Retrieval and evaluation | Charles Shalua | @charlesAlgo |
 | C | Writer and model serving | Nicholas Gacia | @Nickychangua |
 | D | Reflection and quality | Rananjay Chauhan | @Rananjay |
-| E | Orchestration, UI and integration lead | Amaru Livermore | TBD |
+| E | Orchestration, UI and integration lead | Amaru Livermore | @MarsC0-Z |
 
 ## Scope and disclaimer
 

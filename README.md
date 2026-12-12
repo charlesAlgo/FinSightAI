@@ -80,10 +80,10 @@ Roles are chosen at the M0 kickoff. Write your name and GitHub handle next to yo
 | Role | Area | Member |
 | --- | --- | --- |
 | A | Planner and knowledge base | Rostom Lamadrid |
-| B | Retrieval and evaluation | |
-| C | Writer and model serving | _TBD_ |
-| D | Reflection and quality | _TBD_ |
-| E | Orchestration, UI and integration lead | _TBD_ |
+| B | Retrieval and evaluation | Charles Shalua |
+| C | Writer and model serving | Nicholas Gacia |
+| D | Reflection and quality | Rananjay Chauhan |
+| E | Orchestration, UI and integration lead | Amaru Livermore |
 
 ## Scope and disclaimer
 

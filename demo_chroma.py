@@ -11,7 +11,6 @@ from finsight.kb.ingest import load_snapshot
 from finsight.kb.store import KnowledgeStore
 from finsight.tools.chroma_search import ChromaPassageSearch
 
-
 with TemporaryDirectory() as temp_dir:
     db_path = Path(temp_dir) / "finsight.sqlite"
 

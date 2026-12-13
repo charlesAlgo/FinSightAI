@@ -6,6 +6,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from finsight.config import Settings
+from finsight.kb.models import SourceVersion
 from finsight.models import Citation, FinalResponse, IssueType
 from finsight.state import ResearchState
 
@@ -60,102 +61,89 @@ def route_after_review(
 # ---------------------------------------------------------------------------
 
 
-def release_node(state: dict) -> dict:
-    draft = state["draft"]
-    evidence = state.get("evidence") or []
-    version = state.get("snapshot_version_id", "")
+def _evidence_map(state: dict) -> dict[str, str]:
+    """chunk_id -> heading_path for every passage in the evidence packet."""
+    return {p.chunk_id: p.heading_path for p in state.get("evidence") or []}
 
-    evidence_map: dict[str, dict] = {}
-    for p in evidence:
-        evidence_map[p.chunk_id] = {
-            "heading_path": p.heading_path,
-            "version_id": p.version_id,
-        }
 
-    citations = []
-    seen_chunks: set[str] = set()
-    for claim in draft.claims:
+def _citations(claims, state: dict, source: SourceVersion | None) -> list[Citation]:
+    """One Citation per distinct chunk cited by the given claims."""
+    headings = _evidence_map(state)
+    if source is not None:
+        url = source.url
+        snapshot_date = source.fetched_at.date().isoformat()
+    else:
+        url = ""
+        snapshot_date = state.get("snapshot_version_id", "")
+
+    citations: list[Citation] = []
+    seen: set[str] = set()
+    for claim in claims:
         for cid in claim.chunk_ids:
-            if cid in seen_chunks:
+            if cid in seen:
                 continue
-            seen_chunks.add(cid)
-            info = evidence_map.get(cid, {})
+            seen.add(cid)
             citations.append(
                 Citation(
                     chunk_id=cid,
-                    heading_path=info.get("heading_path", ""),
-                    source_url=info.get("source_url", ""),
-                    snapshot_date=version,
+                    heading_path=headings.get(cid, ""),
+                    source_url=url,
+                    snapshot_date=snapshot_date,
                 )
             )
+    return citations
 
+
+def _facet_names(state: dict, facet_ids: list[str]) -> list[str]:
+    names = {f.facet_id: f.description for f in state.get("facets") or []}
+    return [names.get(fid, fid) for fid in facet_ids]
+
+
+def release_node(state: dict, source: SourceVersion | None = None) -> dict:
+    draft = state["draft"]
     return {
         "status": "released",
         "final_response": FinalResponse(
             status="released",
             answer_text=draft.answer_text(),
-            citations=citations,
+            citations=_citations(draft.claims, state, source),
             limitations=[],
         ),
     }
 
 
-def limitation_node(state: dict) -> dict:
+def limitation_node(state: dict, source: SourceVersion | None = None) -> dict:
     draft = state.get("draft")
     verdict = state.get("verdict")
-    evidence = state.get("evidence") or []
-    version = state.get("snapshot_version_id", "")
+    scope_note = state.get("scope_note", "")
 
-    evidence_map: dict[str, dict] = {}
-    for p in evidence:
-        evidence_map[p.chunk_id] = {
-            "heading_path": p.heading_path,
-            "version_id": p.version_id,
-        }
+    supported_ids = set(verdict.supported_claim_ids) if verdict is not None else set()
+    supported = [c for c in draft.claims if c.claim_id in supported_ids] if draft else []
 
-    supported_ids: set[str] = set()
-    if verdict is not None:
-        supported_ids = set(verdict.supported_claim_ids)
-
-    answer_parts: list[str] = []
-    citations: list[Citation] = []
-    seen_chunks: set[str] = set()
     limitations: list[str] = []
-
-    if draft is not None:
-        supported_claims = [c for c in draft.claims if c.claim_id in supported_ids]
-        if supported_claims:
-            answer_parts = [c.text for c in supported_claims]
-            for claim in supported_claims:
-                for cid in claim.chunk_ids:
-                    if cid in seen_chunks:
-                        continue
-                    seen_chunks.add(cid)
-                    info = evidence_map.get(cid, {})
-                    citations.append(
-                        Citation(
-                            chunk_id=cid,
-                            heading_path=info.get("heading_path", ""),
-                            source_url=info.get("source_url", ""),
-                            snapshot_date=version,
-                        )
-                    )
-
-    if not answer_parts:
-        limitations.append("The system could not produce a verified answer.")
-    else:
-        scope_note = state.get("scope_note", "")
-        if scope_note:
+    if not supported:
+        if not state.get("answerable", False) and scope_note:
+            # The Planner stopped the run: its note says why (Cases 3 and 5).
             limitations.append(scope_note)
-        if verdict is not None and verdict.missing_facets:
-            limitations.append("Missing evidence for: " + ", ".join(verdict.missing_facets))
+        else:
+            limitations.append("The system could not produce a verified answer.")
+            if verdict is not None and verdict.issues:
+                limitations.append(
+                    "The reviewer could not match the drafted claims to the source text."
+                )
+    elif scope_note:
+        limitations.append(scope_note)
+
+    if verdict is not None and verdict.missing_facets:
+        missing = _facet_names(state, verdict.missing_facets)
+        limitations.append("No supporting evidence was found for: " + "; ".join(missing))
 
     return {
         "status": "limited",
         "final_response": FinalResponse(
             status="limited",
-            answer_text="\n\n".join(answer_parts),
-            citations=citations,
+            answer_text="\n\n".join(c.text for c in supported),
+            citations=_citations(supported, state, source),
             limitations=limitations,
         ),
     }
@@ -166,7 +154,14 @@ def limitation_node(state: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 
-def build_graph(planner, retriever, writer, reflector, settings: Settings | None = None):
+def build_graph(
+    planner,
+    retriever,
+    writer,
+    reflector,
+    settings: Settings | None = None,
+    source: SourceVersion | None = None,
+):
     if settings is None:
         settings = Settings()
 
@@ -189,8 +184,9 @@ def build_graph(planner, retriever, writer, reflector, settings: Settings | None
     g.add_node("retrieve", retriever.run)
     g.add_node("write", writer.run)
     g.add_node("review", reflector.run)
-    g.add_node("release", release_node)
-    g.add_node("limitation", limitation_node)
+    # source gives every citation its link and snapshot date (NFR-08).
+    g.add_node("release", lambda state: release_node(state, source))
+    g.add_node("limitation", lambda state: limitation_node(state, source))
 
     g.add_edge(START, "plan")
     g.add_conditional_edges("plan", _route_plan, ["retrieve", "limitation"])
@@ -203,15 +199,23 @@ def build_graph(planner, retriever, writer, reflector, settings: Settings | None
     return g.compile(checkpointer=MemorySaver())
 
 
-def run(question: str, planner, retriever, writer, reflector, settings: Settings | None = None):
+def run(
+    question: str,
+    planner,
+    retriever,
+    writer,
+    reflector,
+    settings: Settings | None = None,
+    source: SourceVersion | None = None,
+):
     if settings is None:
         settings = Settings()
-    graph = build_graph(planner, retriever, writer, reflector, settings)
+    graph = build_graph(planner, retriever, writer, reflector, settings, source)
 
     initial_state: ResearchState = {
         "run_id": uuid.uuid4().hex,
         "question": question,
-        "snapshot_version_id": "",
+        "snapshot_version_id": source.version_id if source is not None else "",
         "facets": [],
         "answerable": False,
         "scope_note": "",

@@ -27,9 +27,17 @@ class ReflectionAgent(BaseAgent):
                 "model_calls": self.max_model_calls,
             }
 
-        client = self.client_factory(remaining)
+        draft = state.get("draft")
+        if draft is None:
+            # The Writer failed, so there is nothing to review. Do not call the model.
+            return {
+                "verdict": Verdict(
+                    approved=False, issues=[], missing_facets=[], supported_claim_ids=[]
+                ),
+                "model_calls": calls,
+            }
 
-        draft = state["draft"]
+        client = self.client_factory(remaining)
         evidence_data = [
             {"chunk_id": p.chunk_id, "text": p.text, "facet_id": p.facet_id}
             for p in (state.get("evidence") or [])

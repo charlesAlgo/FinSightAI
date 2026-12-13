@@ -15,6 +15,7 @@ dependencies = [
     "scikit-learn",
     "streamlit",
     "beautifulsoup4>=4.12,<5",
+    "chromadb>=1.0.10",
 ]
 
 [project.optional-dependencies]

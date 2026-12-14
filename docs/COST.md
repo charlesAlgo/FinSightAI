@@ -17,18 +17,18 @@ The system can be built and run at no cost. Every component is open source and r
 
 ## 2. Compute per question
 
-> These are **planning estimates**. Role C measures real numbers on Day 1 and replaces them.
+> The estimates are from the design. The **Measured** column is from 7 runs of Case 1 on 13 December 2026 (Qwen2.5-7B-Instruct through Ollama, RTX 4070 Ti SUPER). Token counts come from Ollama's `usage` field and were identical in every run. Times are medians.
 
 | Step | Calls | Input tokens (est.) | Output tokens (est.) | Measured |
 | --- | --- | --- | --- | --- |
-| Planner | 1 | ~500 | ~150 | _TBD_ |
-| Retrieval (rewrite + relevance) | 2 | ~2,000 | ~250 | _TBD_ |
-| Writer | 1 | ~2,500 | ~500 | _TBD_ |
-| Reflection | 1 | ~3,000 | ~300 | _TBD_ |
-| **Normal run total** | **5** | **~8,000** | **~1,200** | _TBD_ |
-| **Worst case** (1 extra retrieval, 2 revisions) | **11** | **~20,000** | **~3,000** | _TBD_ |
+| Planner | 1 | ~500 | ~150 | 508 in, 181 out, 7 s |
+| Retrieval (rewrite + relevance) | 2 | ~2,000 | ~250 | 1,749 in (371 + 1,378), 452 out, 16 s |
+| Writer | 1 | ~2,500 | ~500 | 1,030 in, 374 out, 12 s |
+| Reflection | 1 | ~3,000 | ~300 | 1,443 in, 185 out, 7 s |
+| **Normal run total** | **5** | **~8,000** | **~1,200** | **4,730 in, 1,192 out, 42 s** |
+| **Worst case** (1 extra retrieval, 2 revisions) | **11** | **~20,000** | **~3,000** | Not seen. Case 1 with 2 revisions and no extra retrieval: **9 calls, 9,614 in, 1,958 out, 71 s** |
 
-The hard budget is 12 model calls per run (`Settings.max_model_calls`).
+The hard budget is 12 model calls per run (`Settings.max_model_calls`). Input tokens came in at about 60% of the estimate and output tokens matched it. The largest single prompt was 1,443 tokens, so the 4,096-token context window is enough (see [SETUP.md](SETUP.md#3-model-server-on-the-laptop)).
 
 ## 3. Hardware and time per run
 
@@ -36,7 +36,8 @@ The hard budget is 12 model calls per run (`Settings.max_model_calls`).
 | --- | --- | --- | --- |
 | Laptop, NVIDIA GPU with 8 GB or more | About 6 GB of GPU memory for the 4-bit model with an 8k context | Roughly 30 to 60 seconds | _TBD_ |
 | Laptop GPU with 6 GB | Tight; use a shorter context | Roughly 45 to 90 seconds | _TBD_ |
-| Colab free tier (T4, 16 GB) | Fits comfortably | Roughly 40 to 80 seconds | _TBD_ |
+| Colab free tier (T4, 16 GB) | Fits comfortably | Roughly 40 to 80 seconds | Not measured: the NFR-12 Colab check was dropped on 13 December 2026 |
+| Desktop, RTX 4070 Ti SUPER (16 GB), measured 13 December 2026 | 4.9 GB, 100% on the GPU, 4,096-token context | — | Normal run (5 calls, measured as Case 1 up to its first verdict): 42 s. Case 1 with 2 revisions (9 calls): 70 to 73 s over 7 runs. Case 5 (1 call): 4 s |
 
 The latency targets are in [NFR.md](NFR.md) (NFR-04: a normal run takes 60 s or less on the GPU laptop, and any run 180 s or less).
 

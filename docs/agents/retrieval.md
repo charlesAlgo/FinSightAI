@@ -1,6 +1,6 @@
 # Retrieval Agent
 
-**Owner:** Role B · **Code:** `finsight/agents/retrieval.py`, `finsight/tools/search.py` · **Prompt:** `finsight/prompts/retrieval.md` · **Source:** design document v2.0, section 5.2
+**Owner:** Role B · **Code:** `finsight/agents/retrieval.py`, `finsight/tools/chroma_search.py`, `finsight/tools/search.py`, `finsight/tools/__init__.py` · **Prompt:** `finsight/prompts/retrieval.md` · **Source:** design document v2.0, section 5.2
 
 ## Job
 
@@ -15,15 +15,23 @@ The Retrieval Agent turns each facet into **1 or 2 search queries in FCAC wordin
 
 ## Search tool
 
-`search_passages(query, k=3) -> list[Passage]` (interface `ISearch`, class `PassageSearch`):
+`search_passages(query, k=3) -> list[Passage]` (interface `ISearch`, typed as `SearchBackend`). `Settings.search_backend`, read from `SEARCH_BACKEND`, picks the class through `build_search()` (ADR-010):
 
-- scikit-learn `TfidfVectorizer`, fitted on the active snapshot's chunks;
-- cosine similarity ranking;
-- **positive scores only**;
-- **ties broken by chunk ID**, so the same query always returns the same passages (NFR-07);
-- `rebuild(version_id)` refits the index when the snapshot changes.
+| | `ChromaPassageSearch` (`chroma`, default) | `PassageSearch` (`tfidf`, baseline) |
+| --- | --- | --- |
+| Index | all-MiniLM-L6-v2 embeddings (ONNX, CPU) in an in-memory ChromaDB collection | scikit-learn `TfidfVectorizer` fitted on the chunks |
+| Ranking | cosine similarity over **every** chunk, so it is exact, not approximate | cosine similarity |
+| Setup | `python -m finsight.tools.chroma_search --download`, once | none |
 
-The tool is deterministic. Only the query rewriting and the relevance filter use the model.
+Both classes:
+
+- return **positive scores only**, rounded to 6 decimals;
+- **break ties by chunk ID**, so the same query always returns the same passages (NFR-07);
+- rebuild the index with `rebuild(version_id)` when the snapshot changes.
+
+The search is deterministic. Only the query rewriting and the relevance filter use the language model.
+
+**Privacy (NFR-06).** The embedding model is read from disk only. If it was not downloaded at setup, `ChromaPassageSearch` raises `EmbeddingModelMissing` and never downloads it during a run. Chroma telemetry is off. Queries are embedded in-process, so they never leave the machine.
 
 ## Evidence packet
 
@@ -43,7 +51,9 @@ When the reviewer reports `MISSING_EVIDENCE` and `retrieval_count < 1`, the grap
 
 | Test | Type |
 | --- | --- |
-| Search ranking, positive-score filter and tie-break by chunk ID | Unit |
+| Search ranking, positive-score filter and tie-break by chunk ID (both backends) | Unit |
+| Embedding ranking matches brute-force cosine similarity; two indexes give identical results | Unit (`tests/test_chroma_search.py`) |
+| Missing embedding model raises `EmbeddingModelMissing` and does not download | Unit |
 | Query rewrite and relevance filter with a `FakeLLM` | Unit |
 | Evidence cap of 8 and facet tagging | Unit |
 | Second pass searches only missing facets and appends | Unit |
@@ -56,4 +66,11 @@ If the team falls behind, the **first** item on the cut list drops the relevance
 
 ## Notes
 
-_Role B: add query-rewrite prompt notes and measured Recall@3 here._
+### Measured Recall@3 (13 December 2026, provisional: labels still `draft`)
+
+| | TF-IDF | Embeddings |
+| --- | --- | --- |
+| Without rewriting | 0.23 | 0.30 |
+| With rewriting | 0.52 | 0.61 |
+
+Neither reaches the NFR-02 target of 0.80. The details and method are in [EVALUATION.md](../EVALUATION.md#retrieval). `RetrievalAgent.rewrite_queries` is a separate static method so the evaluation calls exactly the prompt the agent uses.

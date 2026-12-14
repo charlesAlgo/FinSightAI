@@ -29,7 +29,10 @@ python -m venv .venv
 source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 cp .env.example .env                 # Windows: copy .env.example .env
+python -m finsight.tools.chroma_search --download   # embedding model, about 80 MB, once
 ```
+
+The last line downloads the embedding model used by the default search (ADR-010) into `~/.cache/chroma/onnx_models/`. It is a setup step, like ingestion. During a run the model is only read from disk, and if it is missing the app stops with `EmbeddingModelMissing` rather than downloading it (NFR-06). To use the TF-IDF baseline instead, set `SEARCH_BACKEND=tfidf` in `.env`.
 
 Check the install:
 
@@ -54,6 +57,7 @@ ruff check . && pytest
    ```
    LLM_BASE_URL=http://localhost:11434/v1
    MODEL_NAME=qwen2.5:7b-instruct
+   SEARCH_BACKEND=chroma
    ```
 
 **Context window.** The design assumes an 8k context. Ollama's default context window may be smaller. Role C sets it explicitly (for example with a Modelfile containing `PARAMETER num_ctx 8192`) and records the chosen value here.

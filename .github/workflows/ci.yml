@@ -37,6 +37,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
+      # Embedding search loads its model from disk only (NFR-06), so fetch it
+      # here, as a setup step, like on the laptop and in Colab.
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma/onnx_models
+          key: chroma-onnx-all-MiniLM-L6-v2
+
+      - name: Download embedding model
+        run: python -m finsight.tools.chroma_search --download
+
       - name: Ruff lint
         run: ruff check --output-format=github .
 

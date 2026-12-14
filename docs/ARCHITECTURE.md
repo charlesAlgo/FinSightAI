@@ -15,7 +15,7 @@ The system has five layers. Each layer only calls the layer below it. This keeps
 | Presentation | Takes the analyst's question and shows the answer, citations, limitations and the run trace | Streamlit app |
 | Orchestration | Holds the run state, decides which node runs next and enforces loop limits | `ResearchGraph` (LangGraph), `InMemorySaver` |
 | Agents | Do the reasoning. Each agent is one graph node with its own prompt | Planner, Retrieval, Writer, Reflection |
-| Tools and services | Deterministic search and a single client for all model calls | `PassageSearch` (TF-IDF), `LLMClient` |
+| Tools and services | Deterministic search and a single client for all model calls | `ChromaPassageSearch` (embeddings, default) or `PassageSearch` (TF-IDF baseline), `LLMClient` |
 | Data and model | Stores the source snapshot and serves the language model | SQLite knowledge base, Ollama with Qwen2.5-7B-Instruct |
 
 **Ingestion** is separate from runs. The ingestion script runs offline, once per snapshot. It captures the FCAC article, splits it into chunks that keep their heading paths, and stores the snapshot URL, title, fetch date and content hash. A run never changes the knowledge base. See [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
@@ -30,7 +30,7 @@ All four agents use the same local model through the same `LLMClient`, each with
 | Orchestration | Plain Python driver with a fixed route | LangGraph `StateGraph` with conditional edges |
 | Question analysis | None. Facets were mentioned but never defined | Planner produces a facet list that becomes the reviewer's checklist |
 | Out-of-scope questions | Detected only if search returned nothing | Planner flags them before any search |
-| Search | Original question sent to TF-IDF, top 3 passages | Queries rewritten per facet in FCAC wording, then filtered. Up to 8 passages |
+| Search | Original question sent to TF-IDF, top 3 passages | Queries rewritten per facet in FCAC wording, searched by embeddings (TF-IDF kept as the baseline, ADR-010), then filtered. Up to 8 passages |
 | When review fails | Revise once with the same passages | Revise (up to 2 times) or search again for missing facets (once) |
 | Maximum model calls | 4 | 12 (hard budget) |
 | Shared run data | Held in driver variables | Typed `ResearchState`, kept in LangGraph's in-memory checkpointer |

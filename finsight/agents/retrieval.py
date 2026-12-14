@@ -3,8 +3,8 @@ from pathlib import Path
 
 from finsight.agents.base import BaseAgent
 from finsight.llm.client import LLMClient, ModelFailure
-from finsight.models import Passage, Record
-from finsight.tools.search import PassageSearch
+from finsight.models import Facet, Passage, Record
+from finsight.tools import SearchBackend
 
 PROMPT = (Path(__file__).resolve().parents[1] / "prompts" / "retrieval.md").read_text(
     encoding="utf-8"
@@ -22,7 +22,7 @@ class RelevanceFilter(Record):
 class RetrievalAgent(BaseAgent):
     def __init__(
         self,
-        search: PassageSearch,
+        search: SearchBackend,
         client_factory=LLMClient,
         max_model_calls: int = 12,
         max_evidence: int = 8,
@@ -31,6 +31,18 @@ class RetrievalAgent(BaseAgent):
         self.client_factory = client_factory
         self.max_model_calls = max_model_calls
         self.max_evidence = max_evidence
+
+    @staticmethod
+    def rewrite_queries(client, question: str, facets: list[Facet]) -> QueryRewrite:
+        """Task 1: rewrite each facet into search queries. Raises ModelFailure.
+
+        Also used by eval/run_eval.py, so Recall@3 measures the real prompt.
+        """
+        facet_data = [{"facet_id": f.facet_id, "description": f.description} for f in facets]
+        user_msg = json.dumps({"question": question, "facets": facet_data})
+        return client.complete_json(
+            PROMPT + "\n\nPerform Task 1: Query Rewriting.", user_msg, QueryRewrite
+        )
 
     def run(self, state: dict) -> dict:
         calls = state["model_calls"]
@@ -59,12 +71,8 @@ class RetrievalAgent(BaseAgent):
             }
 
         # Step 1: Query rewrite
-        facet_data = [{"facet_id": f.facet_id, "description": f.description} for f in facets]
-        user_msg = json.dumps({"question": state["question"], "facets": facet_data})
         try:
-            rewrite = client.complete_json(
-                PROMPT + "\n\nPerform Task 1: Query Rewriting.", user_msg, QueryRewrite
-            )
+            rewrite = self.rewrite_queries(client, state["question"], facets)
         except ModelFailure:
             return {
                 "queries": {},

@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+import os
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -10,3 +11,5 @@ class Settings:
     max_model_calls: int = 12
     k: int = 3
     max_evidence: int = 8
+    # "chroma" (embeddings, ADR-010) or "tfidf" (baseline, ADR-004).
+    search_backend: str = field(default_factory=lambda: os.getenv("SEARCH_BACKEND", "chroma"))

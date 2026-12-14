@@ -43,3 +43,27 @@ The latency targets are in [NFR.md](NFR.md) (NFR-04: a normal run takes 60 s or 
 ## 4. Team time
 
 The build window is three working days (10 to 12 December) plus one day for testing and documentation. With five people, that is about **15 person-days of building**. The plan in [ROADMAP.md](ROADMAP.md) gives each role about three days of building and one day of testing and writing.
+
+
+
+## 5. Observed performance — Role C
+
+Testing was performed on an NVIDIA RTX 3050 laptop with 4 GB VRAM and 16 GB system RAM.
+
+| Measurement | Observed result |
+| --- | --- |
+| Model | Qwen2.5-7B-Instruct |
+| Model memory footprint | 5.1 GB |
+| CPU/GPU distribution | 55% CPU / 45% GPU |
+| Context window | 4096 tokens |
+| Writer generation latency | 24.33 seconds |
+| Writer model calls | 1 |
+| Full ChromaDB workflow latency | 345.90 seconds |
+| Automated test suite | 66 passed in 16.76 seconds |
+| Additional subtests | 9 passed |
+| Real-model Writer test | 1 passed |
+| Indexed FCAC passages | 138 |
+
+The full workflow exceeded the planned latency target of 180 seconds and returned a limited response due to missing evidence for one facet.
+
+The hardware configuration required partial CPU inference. Individual agent token counts and Colab performance have not been measured.

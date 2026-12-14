@@ -8,7 +8,7 @@ FinSight AI v2 is a four-agent research assistant built on LangGraph. A research
 
 As of 9 December 2026 the repository holds the design docs, the GitHub workflow, a package stub and one smoke test. Most modules in `docs/ARCHITECTURE.md` do not exist yet. The build window is 10 to 12 December 2026, with feature freeze at 9:00 PM on 12 December. 13 December is for testing and documentation only (`docs/ROADMAP.md`). After the freeze, accept bug fixes only.
 
-The source of truth for design decisions is `docs/` (built from the "FinSight AI v2.0 system design" document). Read `docs/ARCHITECTURE.md` and `docs/INTERFACES.md` before writing code.
+The source of truth for design decisions is `docs/`, built from `docs/FinSight_AI_v2_System_Design.docx`. Change the Markdown files, not the .docx. Read `docs/ARCHITECTURE.md` and `docs/INTERFACES.md` before writing code.
 
 ## Commands
 

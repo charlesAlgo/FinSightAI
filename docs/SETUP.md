@@ -86,4 +86,18 @@ pytest -m llm          # tests that need the real model running
 
 ## 7. Troubleshooting
 
-_Role C: record problems found during setup (GPU memory, driver versions, Ollama on Windows) and their fixes here._
+## Local setup validation
+
+The prototype was tested on Windows using Python 3.13.7 inside a virtual environment.
+
+Ollama successfully served Qwen2.5-7B-Instruct through the local HTTP API. A JSON response was successfully generated and validated.
+
+ChromaDB was installed and successfully indexed all 138 FCAC passages using its default all-MiniLM-L6-v2 embedding model.
+
+The observed Ollama context window was 4096 tokens, below the planned 8192-token configuration.
+
+### Colab backup
+
+The notebook is located at `notebooks/colab_ollama.ipynb`. It provides steps for installing Ollama, downloading Qwen, installing project dependencies, checking the model endpoint and executing tests.
+
+Colab is intended for test questions only. GPU availability and complete notebook execution require separate verification.

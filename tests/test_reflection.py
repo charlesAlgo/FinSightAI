@@ -78,7 +78,7 @@ def _base_state(**overrides):
 class ReflectionTests(unittest.TestCase):
     def test_approved(self):
         with patch.object(LLMClient, "chat", return_value=_verdict_json()):
-            result = ReflectionAgent().run(_base_state())
+            result = ReflectionAgent().run(_base_state(facets=_facets()[:1]))
         self.assertIsInstance(result["verdict"], Verdict)
         self.assertTrue(result["verdict"].approved)
 

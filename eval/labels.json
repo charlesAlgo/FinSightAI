@@ -1,7 +1,7 @@
 {
   "version_id": "fcac-chequing-5a3c187023b043c7",
-  "status": "draft",
-  "note": "Relevant chunks were labelled from data/snapshot/chunks.json before any search was run. Set status to 'reviewed' once Role B has checked every facet.",
+  "status": "reviewed",
+  "note": "Relevant chunks were labelled from data/snapshot/chunks.json before any search was run. Reviewed by Role B on 13 December 2026: every facet was checked against the chunk text. One change: Q05 F2 no longer lists chunk 0030, which names low-cost accounts as an option but does not say who they suit.",
   "questions": [
     {
       "question_id": "Q01",
@@ -146,7 +146,6 @@
           "facet_id": "F2",
           "description": "Who low-cost and no-cost accounts suit",
           "relevant_chunk_ids": [
-            "fcac-chequing-5a3c187023b043c7-0030",
             "fcac-chequing-5a3c187023b043c7-0109"
           ]
         }

@@ -36,3 +36,6 @@ desktop.ini
 /*.docx
 ~$*.docx
 /diagrams/
+
+# Local synthetic evaluation outputs (review before sharing)
+/eval/*-local.json

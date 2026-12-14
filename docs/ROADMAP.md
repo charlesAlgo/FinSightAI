@@ -71,3 +71,10 @@ Role E decides when to cut and records it as an issue in the current milestone.
 ## Future work (after v2.0)
 
 - Embedding-based search, compared against TF-IDF with query rewriting ([DECISIONS.md](DECISIONS.md), ADR-004).
+
+## Part E follow-up verification
+
+Integration trace and optional semantic backend changes are prepared. Draft relevance labels,
+Recall@3 tooling and the five-case runner are available. The release milestones above remain
+unchecked until real-model results, the required reviews, tags and submission are confirmed.
+See [Part E verification](PART_E_VERIFICATION.md) for the release gate and evidence checklist.

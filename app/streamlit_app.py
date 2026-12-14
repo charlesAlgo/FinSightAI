@@ -7,7 +7,7 @@ No model:    FINSIGHT_FAKE=1 streamlit run app/streamlit_app.py
 import time
 
 import streamlit as st
-from backend import run_research, source_info
+from backend import run_research_detailed, source_info
 
 st.set_page_config(page_title="FinSight AI", page_icon="📊")
 st.title("FinSight AI")
@@ -43,13 +43,16 @@ if submitted:
     if not question.strip():
         st.warning("Please type a question first.")
     else:
-        with st.spinner("Researching... this can take up to a minute."):
+        with st.spinner("Researching... local model runs may take several minutes."):
             start = time.perf_counter()
             try:
-                st.session_state["response"] = run_research(question)
+                response, trace = run_research_detailed(question)
+                st.session_state["response"] = response
+                st.session_state["trace"] = trace
                 st.session_state["error"] = None
             except Exception as err:  # NFR-09: the UI never crashes
                 st.session_state["response"] = None
+                st.session_state["trace"] = []
                 st.session_state["error"] = str(err) or type(err).__name__
             st.session_state["seconds"] = time.perf_counter() - start
             st.session_state["question"] = question
@@ -94,8 +97,8 @@ if response is not None:
         st.subheader("Sources")
         show_citations(response.citations)
 
-    # The contract has no trace field yet. Show it only if one exists.
-    trace = getattr(response, "trace", None)
+    # Trace is separate from the frozen FinalResponse schema.
+    trace = st.session_state.get("trace", [])
     if trace:
         with st.expander("Run trace"):
             for i, step in enumerate(trace, 1):

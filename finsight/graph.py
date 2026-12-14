@@ -1,5 +1,6 @@
 """LangGraph workflow: build_graph, routers, end nodes, and run()."""
 
+import time
 import uuid
 
 from langgraph.checkpoint.memory import MemorySaver
@@ -46,7 +47,7 @@ def route_after_review(
     if verdict is not None and verdict.approved:
         return "release"
     if verdict is not None:
-        has_missing = any(
+        has_missing = bool(verdict.missing_facets) or any(
             issue.issue_type == IssueType.MISSING_EVIDENCE for issue in verdict.issues
         )
         if has_missing and state.get("retrieval_count", 0) < max_retrievals:
@@ -118,7 +119,20 @@ def limitation_node(state: dict, source: SourceVersion | None = None) -> dict:
     scope_note = state.get("scope_note", "")
 
     supported_ids = set(verdict.supported_claim_ids) if verdict is not None else set()
-    supported = [c for c in draft.claims if c.claim_id in supported_ids] if draft else []
+    if verdict is not None:
+        rejected_ids = {issue.claim_id for issue in verdict.issues}
+        supported_ids.difference_update(rejected_ids)
+
+    evidence_ids = set(_evidence_map(state))
+    supported = (
+        [
+            c
+            for c in draft.claims
+            if c.claim_id in supported_ids and set(c.chunk_ids).issubset(evidence_ids)
+        ]
+        if draft
+        else []
+    )
 
     limitations: list[str] = []
     if not supported:
@@ -179,14 +193,25 @@ def build_graph(
             max_revisions=settings.max_revisions,
         )
 
+    def traced(name, node):
+        def wrapped(state):
+            started = time.perf_counter()
+            update = node(state)
+            calls = update.get("model_calls", state["model_calls"])
+            elapsed = time.perf_counter() - started
+            entry = f"{name}: {elapsed:.2f}s | model calls: {calls}"
+            return {**update, "trace": [*state.get("trace", []), entry]}
+
+        return wrapped
+
     g = StateGraph(ResearchState)
-    g.add_node("plan", planner.run)
-    g.add_node("retrieve", retriever.run)
-    g.add_node("write", writer.run)
-    g.add_node("review", reflector.run)
+    g.add_node("plan", traced("plan", planner.run))
+    g.add_node("retrieve", traced("retrieve", retriever.run))
+    g.add_node("write", traced("write", writer.run))
+    g.add_node("review", traced("review", reflector.run))
     # source gives every citation its link and snapshot date (NFR-08).
-    g.add_node("release", lambda state: release_node(state, source))
-    g.add_node("limitation", lambda state: limitation_node(state, source))
+    g.add_node("release", traced("release", lambda state: release_node(state, source)))
+    g.add_node("limitation", traced("limitation", lambda state: limitation_node(state, source)))
 
     g.add_edge(START, "plan")
     g.add_conditional_edges("plan", _route_plan, ["retrieve", "limitation"])
@@ -199,7 +224,7 @@ def build_graph(
     return g.compile(checkpointer=MemorySaver())
 
 
-def run(
+def run_detailed(
     question: str,
     planner,
     retriever,
@@ -231,6 +256,19 @@ def run(
         "trace": [],
     }
 
-    config = {"configurable": {"thread_id": initial_state["run_id"]}}
-    result = graph.invoke(initial_state, config=config, recursion_limit=20)
+    config = {"configurable": {"thread_id": initial_state["run_id"]}, "recursion_limit": 20}
+    return graph.invoke(initial_state, config=config)
+
+
+def run(
+    question: str,
+    planner,
+    retriever,
+    writer,
+    reflector,
+    settings: Settings | None = None,
+    source: SourceVersion | None = None,
+):
+    """Keep the existing IResearch response contract unchanged."""
+    result = run_detailed(question, planner, retriever, writer, reflector, settings, source)
     return result.get("final_response")

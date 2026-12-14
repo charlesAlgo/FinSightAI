@@ -1,0 +1,76 @@
+{
+  "snapshot_version_id": "fcac-chequing-5a3c187023b043c7",
+  "label_status": "Draft labels selected from snapshot text before running evaluation; Role B must review completeness. Case 4 reuses fee-comparison labels.",
+  "questions": [
+    {
+      "id": "fee-comparison",
+      "question": "What should I compare when researching a fixed monthly chequing package and a pay-per-transaction account?",
+      "facets": [
+        {
+          "facet_id": "volume",
+          "description": "Expected monthly transaction volume",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0041",
+            "fcac-chequing-5a3c187023b043c7-0079",
+            "fcac-chequing-5a3c187023b043c7-0087",
+            "fcac-chequing-5a3c187023b043c7-0088"
+          ]
+        },
+        {
+          "facet_id": "services",
+          "description": "Services and transaction types included in a monthly package",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0033",
+            "fcac-chequing-5a3c187023b043c7-0102",
+            "fcac-chequing-5a3c187023b043c7-0119"
+          ]
+        },
+        {
+          "facet_id": "excess",
+          "description": "Charges for exceeding the monthly transaction limit",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0034",
+            "fcac-chequing-5a3c187023b043c7-0061",
+            "fcac-chequing-5a3c187023b043c7-0121"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fee-waiver",
+      "question": "How can I avoid monthly chequing account fees by maintaining a balance?",
+      "facets": [
+        {
+          "facet_id": "balance",
+          "description": "Minimum balance and fee waiver",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0035",
+            "fcac-chequing-5a3c187023b043c7-0036",
+            "fcac-chequing-5a3c187023b043c7-0056",
+            "fcac-chequing-5a3c187023b043c7-0057",
+            "fcac-chequing-5a3c187023b043c7-0060",
+            "fcac-chequing-5a3c187023b043c7-0123"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nsf",
+      "question": "What should I know about non-sufficient funds fees?",
+      "facets": [
+        {
+          "facet_id": "nsf",
+          "description": "NSF fees and applicable limits",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0049",
+            "fcac-chequing-5a3c187023b043c7-0050",
+            "fcac-chequing-5a3c187023b043c7-0052",
+            "fcac-chequing-5a3c187023b043c7-0053",
+            "fcac-chequing-5a3c187023b043c7-0054",
+            "fcac-chequing-5a3c187023b043c7-0055"
+          ]
+        }
+      ]
+    }
+  ]
+}

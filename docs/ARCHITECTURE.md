@@ -152,3 +152,12 @@ FinSightAI/
   .github/workflows/ci.yml
   .env.example  pyproject.toml  README.md  CONTRIBUTING.md
 ```
+
+## Integration implementation note
+
+The UI backend supports `FINSIGHT_SEARCH=tfidf` (default) or `FINSIGHT_SEARCH=chroma`.
+Both use the pinned SQLite snapshot and the existing `search_passages` contract. ChromaDB
+is an optional enhancement to the baseline design; selecting it for the final release requires
+team agreement and validation. The graph records node names, elapsed time and cumulative model
+calls in the existing `ResearchState.trace`. `run()` still returns `FinalResponse`; the app uses
+`run_detailed()` to obtain the trace separately, so no frozen schema changes are required.

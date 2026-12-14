@@ -17,6 +17,47 @@ def _build_feedback(verdict: Verdict) -> str:
     return "\n".join(lines)
 
 
+def normalize_draft(draft: Draft, state: dict) -> Draft | None:
+    """Keep valid supported claims across revisions; recalculate structural gaps."""
+    facets = state.get("facets") or []
+    facet_ids = {f.facet_id for f in facets}
+    evidence_ids = {p.chunk_id for p in state.get("evidence") or []}
+    previous = state.get("draft")
+    verdict = state.get("verdict")
+    preserved = []
+    if previous is not None and verdict is not None:
+        rejected = {i.claim_id for i in verdict.issues}
+        preserved = [
+            c
+            for c in previous.claims
+            if c.claim_id in verdict.supported_claim_ids
+            and c.claim_id not in rejected
+            and c.facet_id in facet_ids
+            and set(c.chunk_ids).issubset(evidence_ids)
+        ]
+    covered = {c.facet_id for c in preserved}
+    claims = list(preserved)
+    used_ids = {c.claim_id for c in claims}
+    for claim in draft.claims:
+        if claim.facet_id not in facet_ids or claim.facet_id in covered:
+            continue
+        if not set(claim.chunk_ids).issubset(evidence_ids):
+            continue
+        cid = claim.claim_id
+        while cid in used_ids:
+            cid += "-new"
+        claims.append(
+            claim.model_copy(
+                update={"claim_id": cid, "chunk_ids": list(dict.fromkeys(claim.chunk_ids))}
+            )
+        )
+        used_ids.add(cid)
+        covered.add(claim.facet_id)
+    if not claims:
+        return None
+    return Draft(claims=claims, gaps=[f.description for f in facets if f.facet_id not in covered])
+
+
 class WriterAgent(BaseAgent):
     def __init__(self, client_factory=LLMClient, max_model_calls: int = 12):
         self.client_factory = client_factory
@@ -48,9 +89,17 @@ class WriterAgent(BaseAgent):
             }
         )
 
+        previous_draft = state.get("draft")
         verdict = state.get("verdict")
-        if verdict is not None and verdict.issues:
+
+        if previous_draft is not None:
+            user_msg += "\n\nPrevious draft:\n"
+            user_msg += previous_draft.model_dump_json()
+
+        if verdict is not None:
             user_msg += "\n\n" + _build_feedback(verdict)
+            user_msg += "\n\nPrevious review:\n"
+            user_msg += verdict.model_dump_json()
 
         try:
             draft = client.complete_json(PROMPT, user_msg, Draft)
@@ -62,7 +111,7 @@ class WriterAgent(BaseAgent):
             }
 
         return {
-            "draft": draft,
+            "draft": normalize_draft(draft, state),
             "revision_count": revision_count + (1 if is_revision else 0),
             "model_calls": calls + client.calls,
         }

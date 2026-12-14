@@ -89,3 +89,12 @@ Roles are chosen at the M0 kickoff. Write your name and GitHub handle next to yo
 ## Scope and disclaimer
 
 The research analyst is the only user. The only knowledge source is one dated snapshot of the FCAC article "Chequing accounts". Answers are **general information, not financial advice**. The system cannot give current prices at a named bank or personal investment advice, and it says so instead of guessing.
+
+### Integration and evaluation (Part E)
+
+The Streamlit sidebar identifies the active retrieval engine. The original TF-IDF backend
+remains the default; set `FINSIGHT_SEARCH=chroma` in the shell to opt into semantic search.
+Chroma's default embedding model may need a one-time download during index preparation; use
+TF-IDF for offline runs until the embedding model is cached and verify privacy before real enquiries.
+The Run trace expander shows executed nodes, elapsed time per node and cumulative model calls.
+See [Part E verification](docs/PART_E_VERIFICATION.md) for real-model tests, evaluation and release gates.

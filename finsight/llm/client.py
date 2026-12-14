@@ -32,7 +32,7 @@ class LLMClient:
             url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}
         )
         try:
-            with request.urlopen(req, timeout=60) as response:
+            with request.urlopen(req, timeout=float(os.getenv("LLM_TIMEOUT", "60"))) as response:
                 return json.load(response)["choices"][0]["message"]["content"]
         except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError) as exc:
             raise ModelFailure("The model service could not deliver a response.") from exc

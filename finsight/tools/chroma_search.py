@@ -3,6 +3,7 @@
 import uuid
 
 import chromadb
+from chromadb.config import Settings
 
 from finsight.kb.models import Chunk
 from finsight.kb.store import KnowledgeStore
@@ -12,7 +13,7 @@ from finsight.models import Passage
 class ChromaPassageSearch:
     def __init__(self, store: KnowledgeStore):
         self.store = store
-        self.client = chromadb.EphemeralClient()
+        self.client = chromadb.EphemeralClient(settings=Settings(anonymized_telemetry=False))
         self.collection = None
         self.chunks: dict[str, Chunk] = {}
 

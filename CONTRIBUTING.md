@@ -184,3 +184,11 @@ git push origin v2.0-rc
 | **E. Orchestration, UI and integration lead** | `state.py`; `graph.py` (nodes, routers, limits, checkpointer); release and limitation nodes; Streamlit app | Router unit tests; Case 4; end-to-end runs; merges and release tags | `README.md`, `docs/ARCHITECTURE.md`, `docs/INTERFACES.md`, `CONTRIBUTING.md`, `docs/ROADMAP.md`, `docs/RISKS.md` |
 
 Code owners for each path are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS). Fill in GitHub handles once roles are chosen.
+
+## Part E verification handoff
+
+Run the standard CI commands and the real-model case/evaluation commands in
+[`docs/PART_E_VERIFICATION.md`](docs/PART_E_VERIFICATION.md). Use only the built-in synthetic
+questions in saved evaluation files. A successful CI run is not proof of real-model quality.
+Record unresolved blockers, ask the relevant role owners to approve, and tag only the reviewed
+commit. Do not backdate freeze or submission evidence.

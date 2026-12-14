@@ -19,6 +19,29 @@ class RelevanceFilter(Record):
     relevant_chunk_ids: list[str]
 
 
+def balanced_evidence(passages: list[Passage], facet_ids: list[str], limit: int) -> list[Passage]:
+    """Allocate distinct passages round-robin across represented facets."""
+    ranked = sorted(passages, key=lambda p: (-p.score, p.chunk_id, p.facet_id))
+    selected: list[Passage] = []
+    seen: set[str] = set()
+    pools = {fid: [p for p in ranked if p.facet_id == fid] for fid in facet_ids}
+    # Give facets with fewer distinct candidates first choice of shared chunks.
+    order = sorted(pools, key=lambda f: (len({p.chunk_id for p in pools[f]}), f))
+    while len(selected) < limit:
+        before = len(selected)
+        for fid in order:
+            if len(selected) >= limit:
+                break
+            for passage in pools[fid]:
+                if passage.chunk_id not in seen:
+                    selected.append(passage)
+                    seen.add(passage.chunk_id)
+                    break
+        if len(selected) == before:
+            break
+    return sorted(selected, key=lambda p: (-p.score, p.chunk_id))
+
+
 class RetrievalAgent(BaseAgent):
     def __init__(
         self,
@@ -93,9 +116,17 @@ class RetrievalAgent(BaseAgent):
 
         # Step 2: Relevance filter
         passage_data = [
-            {"chunk_id": p.chunk_id, "text": p.text, "facet_id": p.facet_id} for p in all_passages
+            {
+                "chunk_id": p.chunk_id,
+                "text": p.text,
+                "heading_path": p.heading_path,
+                "facet_id": p.facet_id,
+            }
+            for p in all_passages
         ]
-        filter_msg = json.dumps({"question": state["question"], "passages": passage_data})
+        filter_msg = json.dumps(
+            {"question": state["question"], "facets": facet_data, "passages": passage_data}
+        )
         try:
             filtered = client.complete_json(
                 PROMPT + "\n\nPerform Task 2: Relevance Filtering.",
@@ -113,17 +144,14 @@ class RetrievalAgent(BaseAgent):
         relevant_ids = set(filtered.relevant_chunk_ids)
         relevant = [p for p in all_passages if p.chunk_id in relevant_ids]
 
-        # Dedup by chunk_id, keeping highest score
-        seen: dict[str, Passage] = {}
-        for p in existing_evidence:
-            if p.chunk_id not in seen or p.score > seen[p.chunk_id].score:
-                seen[p.chunk_id] = p
-        for p in relevant:
-            if p.chunk_id not in seen or p.score > seen[p.chunk_id].score:
-                seen[p.chunk_id] = p
-
-        merged = sorted(seen.values(), key=lambda p: (-p.score, p.chunk_id))
-        capped = merged[: self.max_evidence]
+        # Allocate the limited packet across facets rather than only by score.
+        # Keep candidates separately by facet until allocation; a shared chunk
+        # should not eliminate a different facet's other relevant passages.
+        capped = balanced_evidence(
+            [*existing_evidence, *relevant],
+            [f.facet_id for f in state["facets"]],
+            self.max_evidence,
+        )
 
         return {
             "queries": rewrite.queries,

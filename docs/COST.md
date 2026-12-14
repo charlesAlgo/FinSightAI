@@ -21,7 +21,7 @@ The system can be built and run at no cost. Every component is open source and r
 
 | Step | Calls | Input tokens (est.) | Output tokens (est.) | Measured |
 | --- | --- | --- | --- | --- |
-| Planner | 1 | ~500 | ~150 | 508 in, 181 out, 7 s |
+| Planner | 1 | ~500 | ~150 | 508 in, 181 out, 7 s. With the topic list added to the prompt on 13 December: 874 in |
 | Retrieval (rewrite + relevance) | 2 | ~2,000 | ~250 | 1,749 in (371 + 1,378), 452 out, 16 s |
 | Writer | 1 | ~2,500 | ~500 | 1,030 in, 374 out, 12 s |
 | Reflection | 1 | ~3,000 | ~300 | 1,443 in, 185 out, 7 s |

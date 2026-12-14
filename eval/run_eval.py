@@ -1,85 +1,123 @@
-"""Measure top-three recall against draft labels; no private user input."""
+"""Run the FinSight evaluation suites (docs/EVALUATION.md).
+
+    python eval/run_eval.py                                # every suite
+    python eval/run_eval.py --suite retrieval --no-rewrite # no model needed
+
+Each suite is one function in SUITES. To add a suite (for example reviewer false
+approvals on eval/defective_drafts.json), write it in its own module and register
+it in SUITES; the retrieval suite does not need to change.
+"""
 
 import argparse
-import json
-import os
-import tempfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from finsight.agents.retrieval import PROMPT, QueryRewrite
-from finsight.evaluation import evaluate
+from finsight.config import Settings
+from finsight.eval_retrieval import (
+    average_recall,
+    baseline_queries,
+    generate_rewrites,
+    load_labels,
+    rewritten_queries,
+    score_facets,
+)
 from finsight.kb.ingest import load_snapshot
 from finsight.kb.store import KnowledgeStore
-from finsight.llm.client import LLMClient
-from finsight.tools.search import PassageSearch
+from finsight.tools import build_search
 
-ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[1]
+LABELS = REPO_ROOT / "eval" / "labels.json"
+SNAPSHOT_DIR = REPO_ROOT / "data" / "snapshot"
 
-
-def model_rewrite(question):
-    facets = [
-        {"facet_id": f["facet_id"], "description": f["description"]} for f in question["facets"]
-    ]
-    return (
-        LLMClient(2)
-        .complete_json(
-            PROMPT + "\n\nPerform Task 1: Query Rewriting.",
-            json.dumps({"question": question["question"], "facets": facets}),
-            QueryRewrite,
-        )
-        .queries
-    )
+BACKENDS = {"tfidf": "TF-IDF (baseline)", "chroma": "Embeddings (ChromaDB)"}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["tfidf", "chroma", "both"], default="tfidf")
-    parser.add_argument("--baseline-only", action="store_true")
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    labels = json.loads((ROOT / "eval/labels.json").read_text(encoding="utf-8"))
-    with tempfile.TemporaryDirectory() as tmp:
-        db = Path(tmp) / "eval.sqlite"
-        load_snapshot(ROOT / "data/snapshot", db)
-        store = KnowledgeStore(db)
+def run_retrieval(args: argparse.Namespace) -> None:
+    labels = load_labels(LABELS)
+    k = Settings().k
+
+    with TemporaryDirectory() as tmp:
+        db_path = Path(tmp) / "eval.sqlite"
+        load_snapshot(SNAPSHOT_DIR, db_path)
+        store = KnowledgeStore(db_path)
         version = store.active_version()
-        known = {c.chunk_id for c in store.chunks(version.version_id)}
-        if labels["snapshot_version_id"] != version.version_id or any(
-            cid not in known
-            for q in labels["questions"]
-            for f in q["facets"]
-            for cid in f["relevant_chunk_ids"]
-        ):
-            raise ValueError("Labels do not match the active snapshot.")
-        # Use identical rewrites for both backends for a fair comparison.
-        rewrites = (
-            {} if args.baseline_only else {q["id"]: model_rewrite(q) for q in labels["questions"]}
-        )
+        if version.version_id != labels.version_id:
+            raise SystemExit(
+                f"eval/labels.json is for snapshot {labels.version_id}, "
+                f"but the active snapshot is {version.version_id}. Relabel first."
+            )
 
-        def lookup(q):
-            return rewrites[q["id"]]
-
-        rewrite = None if args.baseline_only else lookup
-        result = {
-            "snapshot": version.version_id,
-            "label_status": labels["label_status"],
-            "model": os.getenv("MODEL_NAME", "qwen2.5:7b-instruct"),
-            "rewrites": rewrites,
-            "backends": {},
-        }
-        for backend in ["tfidf", "chroma"] if args.backend == "both" else [args.backend]:
-            if backend == "chroma":
-                from finsight.tools.chroma_search import ChromaPassageSearch
-
-                search = ChromaPassageSearch(store)
-            else:
-                search = PassageSearch(store)
+        searches = {}
+        for name in BACKENDS:
+            search = build_search(store, name)
             search.rebuild(version.version_id)
-            result["backends"][backend] = evaluate(search, labels, rewrite)
-    text = json.dumps(result, indent=2)
-    print(text)
-    if args.output:
-        args.output.write_text(text + "\n", encoding="utf-8")
+            searches[name] = search
+
+        settings = {"without": baseline_queries}
+        failed: dict[str, str] = {}
+        if not args.no_rewrite:
+            rewrites, failed = generate_rewrites(labels)
+            settings["with"] = rewritten_queries(rewrites)
+
+        results = {
+            (backend, setting): score_facets(search, labels, queries_for, k)
+            for backend, search in searches.items()
+            for setting, queries_for in settings.items()
+        }
+
+    print(f"## Retrieval: average Recall@{k} per facet\n")
+    print(
+        f"Labels: {len(labels.questions)} questions, "
+        f"{sum(len(q.facets) for q in labels.questions)} facets, status '{labels.status}'."
+    )
+    if labels.status != "reviewed":
+        print("These results are provisional until the labels are reviewed.")
+    if failed:
+        print(f"Query rewriting failed for {len(failed)} question(s); their facets score 0:")
+        for question_id, reason in failed.items():
+            print(f"- {question_id}: {reason}")
+    print()
+
+    with_rw = "with" in settings
+    header = "| Search | Without rewriting (v1 baseline) |"
+    rule = "| --- | --- |"
+    if with_rw:
+        header += " With query rewriting |"
+        rule += " --- |"
+    print(header)
+    print(rule)
+    for backend, label in BACKENDS.items():
+        row = f"| {label} |"
+        for setting in settings:
+            row += f" {average_recall(results[(backend, setting)]):.2f} |"
+        print(row)
+
+    print("\n### Per facet\n")
+    columns = [(b, s) for b in BACKENDS for s in settings]
+    print("| Question | Facet | " + " | ".join(f"{b} {s}" for b, s in columns) + " |")
+    print("| --- | --- |" + " --- |" * len(columns))
+    first = results[columns[0]]
+    for i, score in enumerate(first):
+        cells = " | ".join(f"{results[c][i].recall:.2f}" for c in columns)
+        print(f"| {score.question_id} | {score.facet_id} | {cells} |")
+
+
+SUITES = {"retrieval": run_retrieval}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the FinSight evaluation.")
+    parser.add_argument(
+        "--suite", choices=sorted(SUITES), action="append", help="suite to run (default: all)"
+    )
+    parser.add_argument(
+        "--no-rewrite",
+        action="store_true",
+        help="retrieval: skip the query-rewriting rows, so no model is needed",
+    )
+    args = parser.parse_args()
+    for name in args.suite or list(SUITES):
+        SUITES[name](args)
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ The main improvement is that the workflow can go back. If the reviewer finds ove
 | Model | Qwen2.5-7B-Instruct (4-bit, through Ollama) | Runs locally on an 8 GB GPU and follows JSON instructions well |
 | Model server | Ollama, OpenAI-compatible endpoint | Same setup on the GPU laptop and in Colab; only the base URL changes |
 | Schemas | Pydantic v2 | Validates every agent output before it enters the state |
-| Search | scikit-learn `TfidfVectorizer` + cosine similarity | Reproducible, fast, no extra model |
+| Search | ChromaDB + all-MiniLM-L6-v2 embeddings (default); scikit-learn `TfidfVectorizer` as the baseline | Embeddings match paraphrases; exact ranking with chunk-ID tie-breaks keeps it reproducible; the model is downloaded at setup, never during a run (ADR-010) |
 | Storage | SQLite | One file, no server, easy to inspect |
 | UI | Streamlit | Fast to build; shows the answer, citations and run trace |
 | Quality | pytest, ruff, GitHub Actions | Tests and linting run on every pull request |
@@ -93,7 +93,8 @@ The research analyst is the only user. The only knowledge source is one dated sn
 ### Integration and evaluation (Part E)
 
 The Streamlit sidebar identifies the active retrieval engine. The original TF-IDF backend
-remains the default; set `FINSIGHT_SEARCH=chroma` in the shell to opt into semantic search.
+ChromaDB is the default retrieval backend. Set `SEARCH_BACKEND=tfidf`
+in the shell to use the TF-IDF baseline for comparison.
 Chroma's default embedding model may need a one-time download during index preparation; use
 TF-IDF for offline runs until the embedding model is cached and verify privacy before real enquiries.
 The Run trace expander shows executed nodes, elapsed time per node and cumulative model calls.

@@ -24,14 +24,20 @@ variables `LLM_BASE_URL` and `MODEL_NAME` as appropriate. Do not commit `.env`.
 $env:LLM_BASE_URL = "http://localhost:11434/v1"
 $env:MODEL_NAME = "qwen2.5:7b-instruct"
 Remove-Item Env:FINSIGHT_FAKE -ErrorAction SilentlyContinue
-$env:FINSIGHT_SEARCH = "tfidf"
+$env:SEARCH_BACKEND = "chroma"
 python -m streamlit run app/streamlit_app.py
 ```
 
 Ask the comparison question, inspect citations and open Run trace. Ask the stock question;
 verify that the trace stops at plan and limitation. For Chroma, stop Streamlit, set
-`$env:FINSIGHT_SEARCH = "chroma"`, restart and repeat. Chroma's default embedding model may
-need a first-use download; do not use real private enquiries until offline operation is verified.
+ChromaDB is the default retrieval backend. The embedding model must
+be downloaded once during setup using:
+
+python -m finsight.tools.chroma_search --download
+
+During application execution, the embedding model is loaded locally.
+To compare against the TF-IDF baseline, set
+`$env:SEARCH_BACKEND = "tfidf"` and restart the application.
 
 ## 2. Run the real-model integration cases
 
@@ -87,3 +93,43 @@ inspect them before sharing. Do not save real analyst questions or drafts.
 | Recall@3 | Reviewed labels, baseline and rewritten scores, backend comparison |
 | M4 | Full evaluation, final docs, approvals, rehearsal |
 | Releases | Remote tag SHAs, main CI, submission confirmation |
+
+## Final Post-Merge Integration Verification — December 13, 2026
+
+The Part E integration branch successfully incorporated PR #18 and PR #21, including offline ChromaDB embedding search, deterministic passage ranking, centralized backend configuration and the expanded retrieval evaluation suite.
+
+**Environment**
+- Python 3.11.17
+- Qwen2.5-7B-Instruct through Ollama
+- ChromaDB with all-MiniLM-L6-v2 embeddings
+- SQLite knowledge base containing 138 FCAC passages
+- Streamlit user interface
+- FCAC snapshot dated December 10, 2026
+
+**Verification results**
+- Automated regression tests: 105 passed, 9 subtests passed, 3 deselected.
+- Independent real-model Reflection tests: 2 passed.
+- End-to-end real-model integration cases: 5 of 5 structural checks passed.
+- Average integration execution time: 30.18 seconds.
+- Maximum observed execution time: 55.29 seconds.
+- Maximum observed model calls: 9 of 12.
+- Normal Streamlit research workflow: verified, with a response time of 33.1 seconds.
+
+**Retrieval evaluation**
+
+| Backend | Without rewriting | With rewriting |
+| --- | --- | --- |
+| TF-IDF | 0.23 | 0.59 |
+| ChromaDB | 0.30 | 0.60 |
+
+The evaluation uses 10 questions and 26 facets. Results remain provisional because the relevance labels are still in draft status.
+
+**Outstanding limitations**
+
+The NFR-02 Recall@3 target of 0.80 was not achieved. ChromaDB with query rewriting achieved 0.60. Further retrieval optimization and relevance-label review are recommended.
+
+The Reflection Agent demonstrated successful detection and correction of an overstated claim, but occasional false rejection of supported claims remains a potential limitation.
+
+**Conclusion**
+
+The merged prototype successfully demonstrates planning, retrieval-augmented generation, evidence-based writing, reflection, conditional routing, revision, missing-evidence recovery and scope limitation. Final release remains subject to independent pull request review and team approval.

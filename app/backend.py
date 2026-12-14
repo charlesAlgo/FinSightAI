@@ -19,7 +19,7 @@ from finsight.kb.ingest import load_snapshot
 from finsight.kb.store import KnowledgeStore
 from finsight.llm.client import LLMClient
 from finsight.models import FinalResponse
-from finsight.tools.search import PassageSearch
+from finsight.tools import build_search
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_DIR = REPO_ROOT / "data" / "snapshot"
@@ -46,16 +46,11 @@ def build_pipeline(
     store = KnowledgeStore(db_path)
     version = store.active_version()
 
-    # Without rebuild(), search_passages() returns [] for every query.
-    engine = search_backend or os.getenv("FINSIGHT_SEARCH", "tfidf")
-    if engine == "tfidf":
-        search = PassageSearch(store)
-    elif engine == "chroma":
-        from finsight.tools.chroma_search import ChromaPassageSearch
+    # ChromaDB is the default; TF-IDF is retained as a baseline.
+    engine = search_backend or settings.search_backend
+    settings.search_backend = engine
 
-        search = ChromaPassageSearch(store)
-    else:
-        raise ValueError("FINSIGHT_SEARCH must be tfidf or chroma.")
+    search = build_search(store, engine)
     search.rebuild(version.version_id)
 
     return {
@@ -72,7 +67,7 @@ def build_pipeline(
 
 
 @st.cache_resource(show_spinner="Loading the knowledge base...")
-def get_pipeline(search_backend: str = "tfidf") -> dict:
+def get_pipeline(search_backend: str = "chroma") -> dict:
     """Runs build_pipeline() once per server, not once per click."""
     return build_pipeline(search_backend=search_backend)
 
@@ -84,7 +79,7 @@ def run_research_detailed(question: str) -> tuple[FinalResponse, list[str]]:
         response = fake_run(question)
         return response, [f"Simulated backend: {response.status} (no model calls)"]
 
-    p = get_pipeline(os.getenv("FINSIGHT_SEARCH", "tfidf"))
+    p = get_pipeline(Settings().search_backend)
     result = run_detailed(
         question,
         p["planner"],
@@ -106,6 +101,6 @@ def source_info() -> str:
     """One line describing the source, for the sidebar."""
     if use_fake():
         return "Fake backend (FINSIGHT_FAKE=1). No model is called."
-    pipeline = get_pipeline(os.getenv("FINSIGHT_SEARCH", "tfidf"))
+    pipeline = get_pipeline(Settings().search_backend)
     v = pipeline["version"]
     return f"{v.title}, snapshot of {v.fetched_at:%Y-%m-%d} | {pipeline['search_backend']}"

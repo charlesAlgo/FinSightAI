@@ -1,14 +1,15 @@
 {
-  "snapshot_version_id": "fcac-chequing-5a3c187023b043c7",
-  "label_status": "Draft labels selected from snapshot text before running evaluation; Role B must review completeness. Case 4 reuses fee-comparison labels.",
+  "version_id": "fcac-chequing-5a3c187023b043c7",
+  "status": "draft",
+  "note": "Relevant chunks were labelled from data/snapshot/chunks.json before any search was run. Set status to 'reviewed' once Role B has checked every facet.",
   "questions": [
     {
-      "id": "fee-comparison",
+      "question_id": "Q01",
       "question": "What should I compare when researching a fixed monthly chequing package and a pay-per-transaction account?",
       "facets": [
         {
-          "facet_id": "volume",
-          "description": "Expected monthly transaction volume",
+          "facet_id": "F1",
+          "description": "How many transactions the account holder makes each month",
           "relevant_chunk_ids": [
             "fcac-chequing-5a3c187023b043c7-0041",
             "fcac-chequing-5a3c187023b043c7-0079",
@@ -17,17 +18,18 @@
           ]
         },
         {
-          "facet_id": "services",
-          "description": "Services and transaction types included in a monthly package",
+          "facet_id": "F2",
+          "description": "Which transactions and services the monthly fee includes",
           "relevant_chunk_ids": [
             "fcac-chequing-5a3c187023b043c7-0033",
             "fcac-chequing-5a3c187023b043c7-0102",
+            "fcac-chequing-5a3c187023b043c7-0115",
             "fcac-chequing-5a3c187023b043c7-0119"
           ]
         },
         {
-          "facet_id": "excess",
-          "description": "Charges for exceeding the monthly transaction limit",
+          "facet_id": "F3",
+          "description": "Extra fees for going over the package's transaction limit",
           "relevant_chunk_ids": [
             "fcac-chequing-5a3c187023b043c7-0034",
             "fcac-chequing-5a3c187023b043c7-0061",
@@ -37,37 +39,243 @@
       ]
     },
     {
-      "id": "fee-waiver",
-      "question": "How can I avoid monthly chequing account fees by maintaining a balance?",
+      "question_id": "Q02",
+      "question": "How do minimum balance requirements affect the monthly fee on a chequing account?",
       "facets": [
         {
-          "facet_id": "balance",
-          "description": "Minimum balance and fee waiver",
+          "facet_id": "F1",
+          "description": "Monthly fee waived when a minimum balance is kept",
           "relevant_chunk_ids": [
             "fcac-chequing-5a3c187023b043c7-0035",
             "fcac-chequing-5a3c187023b043c7-0036",
-            "fcac-chequing-5a3c187023b043c7-0056",
-            "fcac-chequing-5a3c187023b043c7-0057",
             "fcac-chequing-5a3c187023b043c7-0060",
             "fcac-chequing-5a3c187023b043c7-0123"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "What happens when the balance drops below the minimum",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0056",
+            "fcac-chequing-5a3c187023b043c7-0057",
+            "fcac-chequing-5a3c187023b043c7-0058"
+          ]
+        },
+        {
+          "facet_id": "F3",
+          "description": "Whether keeping money in the account is the best use of it",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0037"
           ]
         }
       ]
     },
     {
-      "id": "nsf",
-      "question": "What should I know about non-sufficient funds fees?",
+      "question_id": "Q03",
+      "question": "What are non-sufficient funds fees and what limits apply to federally regulated banks?",
       "facets": [
         {
-          "facet_id": "nsf",
-          "description": "NSF fees and applicable limits",
+          "facet_id": "F1",
+          "description": "What NSF fees are and how much they can cost",
           "relevant_chunk_ids": [
             "fcac-chequing-5a3c187023b043c7-0049",
-            "fcac-chequing-5a3c187023b043c7-0050",
+            "fcac-chequing-5a3c187023b043c7-0050"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Limits on NSF fees at federally regulated institutions",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0051",
             "fcac-chequing-5a3c187023b043c7-0052",
             "fcac-chequing-5a3c187023b043c7-0053",
-            "fcac-chequing-5a3c187023b043c7-0054",
+            "fcac-chequing-5a3c187023b043c7-0054"
+          ]
+        },
+        {
+          "facet_id": "F3",
+          "description": "Which accounts the NSF fee limits apply to",
+          "relevant_chunk_ids": [
             "fcac-chequing-5a3c187023b043c7-0055"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "question": "What is the difference between teller-assisted and self-serve transactions, and why does it matter for fees?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "What a teller-assisted transaction is",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0009"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "What a self-serve transaction is",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0014"
+          ]
+        },
+        {
+          "facet_id": "F3",
+          "description": "How the transaction type affects fees",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0023",
+            "fcac-chequing-5a3c187023b043c7-0062",
+            "fcac-chequing-5a3c187023b043c7-0120"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "question": "What are low-cost and no-cost bank accounts and who are they suited to?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "Definition of low-cost and no-cost accounts",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0042",
+            "fcac-chequing-5a3c187023b043c7-0043"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Who low-cost and no-cost accounts suit",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0030",
+            "fcac-chequing-5a3c187023b043c7-0109"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "question": "What rules apply when a financial institution changes its service fees?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "Advance notice of fee increases or new fees",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0045"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Getting a list of all service charges",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0046"
+          ]
+        },
+        {
+          "facet_id": "F3",
+          "description": "Complaining when fee changes were not disclosed",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0047",
+            "fcac-chequing-5a3c187023b043c7-0048"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "question": "How can I reduce ATM fees on a chequing account?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "Using your own institution's ATMs instead of other institutions' ATMs",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0063",
+            "fcac-chequing-5a3c187023b043c7-0127"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Reducing cash withdrawals",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0066",
+            "fcac-chequing-5a3c187023b043c7-0067",
+            "fcac-chequing-5a3c187023b043c7-0068",
+            "fcac-chequing-5a3c187023b043c7-0069"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "question": "What should I consider before adding overdraft protection to a chequing account?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "What overdraft protection does",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0131"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Fees and interest charged for overdraft",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0129",
+            "fcac-chequing-5a3c187023b043c7-0130",
+            "fcac-chequing-5a3c187023b043c7-0132"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "question": "Which discounts can lower chequing account fees?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "Discounts for holding other products with the same institution",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0038",
+            "fcac-chequing-5a3c187023b043c7-0039",
+            "fcac-chequing-5a3c187023b043c7-0124"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Discounts for youth, seniors, newcomers, students or people living with a disability",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0125"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "question": "How do I work out which chequing account fits the way I bank?",
+      "facets": [
+        {
+          "facet_id": "F1",
+          "description": "Counting how many transactions you make",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0079",
+            "fcac-chequing-5a3c187023b043c7-0080",
+            "fcac-chequing-5a3c187023b043c7-0087"
+          ]
+        },
+        {
+          "facet_id": "F2",
+          "description": "Noting where you bank: ATM, online, telephone or branch",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0089",
+            "fcac-chequing-5a3c187023b043c7-0090"
+          ]
+        },
+        {
+          "facet_id": "F3",
+          "description": "Listing the features and services you need",
+          "relevant_chunk_ids": [
+            "fcac-chequing-5a3c187023b043c7-0095",
+            "fcac-chequing-5a3c187023b043c7-0096",
+            "fcac-chequing-5a3c187023b043c7-0102"
           ]
         }
       ]

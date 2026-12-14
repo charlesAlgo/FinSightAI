@@ -39,4 +39,17 @@ When the reviewer finds issues other than missing evidence and `revision_count <
 
 ## Notes
 
-_Role C: add prompt notes and the measured token counts and latency here._
+### Real-model validation
+
+The Writer Agent was tested using Qwen2.5-7B-Instruct served locally through Ollama.
+
+- Existing Writer unit tests: 5/5 passed.
+- Real-model Writer test: 1/1 passed.
+- Generation latency: 24.33 seconds.
+- Model calls: 1.
+- The generated claim preserved the supplied chunk ID and accurately reflected the provided evidence.
+- No unsupported information was observed in this test.
+
+The full workflow was also tested with ChromaDB. It returned a limited response because evidence for one facet was missing.
+
+Token counts and real-model JSON repair behavior were not measured separately.

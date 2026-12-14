@@ -19,7 +19,7 @@ from finsight.kb.ingest import load_snapshot
 from finsight.kb.store import KnowledgeStore
 from finsight.llm.client import LLMClient
 from finsight.models import FinalResponse
-from finsight.tools.search import PassageSearch
+from finsight.tools.chroma_search import ChromaPassageSearch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_DIR = REPO_ROOT / "data" / "snapshot"
@@ -45,7 +45,7 @@ def build_pipeline(db_path: Path = DB_PATH, client_factory=LLMClient) -> dict:
     version = store.active_version()
 
     # Without rebuild(), search_passages() returns [] for every query.
-    search = PassageSearch(store)
+    search = ChromaPassageSearch(store)
     search.rebuild(version.version_id)
 
     return {

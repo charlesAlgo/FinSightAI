@@ -36,7 +36,7 @@ The hard budget is 12 model calls per run (`Settings.max_model_calls`). Input to
 | --- | --- | --- | --- |
 | Laptop, NVIDIA GPU with 8 GB or more | About 6 GB of GPU memory for the 4-bit model with an 8k context | Roughly 30 to 60 seconds | _TBD_ |
 | Laptop GPU with 6 GB | Tight; use a shorter context | Roughly 45 to 90 seconds | _TBD_ |
-| Colab free tier (T4, 16 GB) | Fits comfortably | Roughly 40 to 80 seconds | _TBD_ |
+| Colab free tier (T4, 16 GB) | Fits comfortably | Roughly 40 to 80 seconds | Not measured: the NFR-12 Colab check was dropped on 13 December 2026 |
 | Desktop, RTX 4070 Ti SUPER (16 GB), measured 13 December 2026 | 4.9 GB, 100% on the GPU, 4,096-token context | — | Normal run (5 calls, measured as Case 1 up to its first verdict): 42 s. Case 1 with 2 revisions (9 calls): 70 to 73 s over 7 runs. Case 5 (1 call): 4 s |
 
 The latency targets are in [NFR.md](NFR.md) (NFR-04: a normal run takes 60 s or less on the GPU laptop, and any run 180 s or less).

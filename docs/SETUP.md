@@ -80,7 +80,7 @@ Notebook steps, one cell each, in order:
 7. Smoke-test JSON mode with one chat request.
 8. Run `pytest` (unit tests), then `pytest tests/test_writer_llm.py -m llm` (real-model Writer test), then `python demo_chroma.py`.
 
-To run the evaluation in Colab, add a cell with `!python eval/run_eval.py`. Colab timings have not been measured yet (NFR-12, [COST.md](COST.md#3-hardware-and-time-per-run)).
+To run the evaluation in Colab, add a cell with `!python eval/run_eval.py`. The team decided on 13 December 2026 not to run the NFR-12 check (Case 1 on both the laptop and Colab), so there are no Colab measurements.
 
 ## 5. Run the app
 

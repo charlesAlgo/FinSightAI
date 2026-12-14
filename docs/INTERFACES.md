@@ -21,9 +21,9 @@ Each component provides an interface (the circle) and uses other components only
 | `IRetrieve` | `RetrievalAgent` | `ResearchGraph` | `run(state) -> {queries, evidence, retrieval_count, model_calls}` |
 | `IDraft` | `WriterAgent` | `ResearchGraph` | `run(state) -> {draft, revision_count, model_calls}` |
 | `IReview` | `ReflectionAgent` | `ResearchGraph` | `run(state) -> {verdict, model_calls}` |
-| `ISearch` | `PassageSearch` | `RetrievalAgent` | `search_passages(query, k=3) -> list[Passage]`. Positive scores only, ties broken by chunk ID |
+| `ISearch` | `ChromaPassageSearch` (default), `PassageSearch` (TF-IDF baseline) | `RetrievalAgent` | `search_passages(query, k=3) -> list[Passage]`. Positive scores only, ties broken by chunk ID. Typed as `SearchBackend` in `finsight/tools/__init__.py`; `build_search(store, Settings.search_backend)` picks the class (ADR-010) |
 | `IModel` | `LLMClient` | All four agents | `complete_json(system, user, schema) -> Pydantic object`. One repair retry on invalid JSON |
-| `IRead` | `KnowledgeStore` | `PassageSearch` | `active_version() -> SourceVersion`; `chunks(version_id) -> list[Chunk]` |
+| `IRead` | `KnowledgeStore` | `ChromaPassageSearch`, `PassageSearch` | `active_version() -> SourceVersion`; `chunks(version_id) -> list[Chunk]` |
 | `IWrite` | `KnowledgeStore` | Ingestion script | `save_snapshot(version, chunks) -> None` |
 | `IChat` | Ollama server | `LLMClient` | `POST /v1/chat/completions` (OpenAI-compatible) |
 
@@ -66,19 +66,20 @@ All agents inherit from one abstract `BaseAgent`, so the graph treats them the s
 
 | Class | Attributes | Methods |
 | --- | --- | --- |
-| `Settings` | `llm_base_url: str`, `model_name: str`, `max_revisions = 2`, `max_retrievals = 1`, `max_model_calls = 12`, `k = 3`, `max_evidence = 8` | — |
+| `Settings` | `llm_base_url: str`, `model_name: str`, `max_revisions = 2`, `max_retrievals = 1`, `max_model_calls = 12`, `k = 3`, `max_evidence = 8`, `search_backend = $SEARCH_BACKEND or "chroma"` | — |
 | `StreamlitApp` | — | `render() -> None` |
 | `ResearchGraph` | `settings: Settings` | `build() -> CompiledGraph`, `run(question) -> FinalResponse`, `route_after_plan(state) -> str`, `route_after_retrieve(state) -> str`, `route_after_review(state) -> str`, `release_node(state) -> dict`, `limitation_node(state) -> dict` |
 | `BaseAgent` (abstract) | `#llm: LLMClient`, `#prompt_template: str` | `run(state) -> dict`, `#render_prompt(state) -> str` |
 | `PlannerAgent` | — | `run(state) -> dict`, `-classify_scope(question) -> bool` |
-| `RetrievalAgent` | `-search: PassageSearch` | `run(state) -> dict`, `-rewrite_queries(facets) -> dict`, `-filter_relevant(passages) -> list` |
+| `RetrievalAgent` | `-search: SearchBackend` | `run(state) -> dict`, `rewrite_queries(client, question, facets) -> QueryRewrite` (static; also used by `eval/run_eval.py`), `-filter_relevant(passages) -> list` |
 | `WriterAgent` | — | `run(state) -> dict`, `-build_feedback(verdict) -> str` |
 | `ReflectionAgent` | — | `run(state) -> dict`, `-check_claims(draft, evidence) -> list`, `-check_coverage(facets, draft) -> list` |
 | `LLMClient` | `base_url: str`, `model: str`, `temperature: float` | `complete_json(system, user, schema) -> dict`, `-repair_json(raw, schema) -> dict` |
+| `ChromaPassageSearch` | `-embedding_function: ONNXMiniLM_L6_V2` (CPU, loaded from disk only), `-collection`, `-chunks: dict` | `search_passages(query, k=3) -> list`, `rebuild(version_id) -> None` |
 | `PassageSearch` | `-vectorizer: TfidfVectorizer`, `-matrix`, `-version_id: str` | `search_passages(query, k=3) -> list`, `rebuild(version_id) -> None` |
 | `KnowledgeStore` | `db_path: str` | `active_version() -> SourceVersion`, `chunks(version_id) -> list`, `save_snapshot(version, chunks) -> None` |
 
-`ResearchGraph` aggregates the four agents as its nodes. `RetrievalAgent` uses `PassageSearch`, which reads from `KnowledgeStore`. All agents call the model through `LLMClient`.
+`ResearchGraph` aggregates the four agents as its nodes. `RetrievalAgent` uses a `SearchBackend` (`ChromaPassageSearch` by default, or `PassageSearch`), which reads from `KnowledgeStore`. All agents call the model through `LLMClient`.
 
 ## 5. Stubs and fakes
 

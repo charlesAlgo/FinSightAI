@@ -28,7 +28,7 @@ The main improvement is that the workflow can go back. If the reviewer finds ove
 | Model | Qwen2.5-7B-Instruct (4-bit, through Ollama) | Runs locally on an 8 GB GPU and follows JSON instructions well |
 | Model server | Ollama, OpenAI-compatible endpoint | Same setup on the GPU laptop and in Colab; only the base URL changes |
 | Schemas | Pydantic v2 | Validates every agent output before it enters the state |
-| Search | scikit-learn `TfidfVectorizer` + cosine similarity | Reproducible, fast, no extra model |
+| Search | ChromaDB + all-MiniLM-L6-v2 embeddings (default); scikit-learn `TfidfVectorizer` as the baseline | Embeddings match paraphrases; exact ranking with chunk-ID tie-breaks keeps it reproducible; the model is downloaded at setup, never during a run (ADR-010) |
 | Storage | SQLite | One file, no server, easy to inspect |
 | UI | Streamlit | Fast to build; shows the answer, citations and run trace |
 | Quality | pytest, ruff, GitHub Actions | Tests and linting run on every pull request |

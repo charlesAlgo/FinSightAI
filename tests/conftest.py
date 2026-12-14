@@ -1,3 +1,5 @@
+import os
+
 import pytest
 
 from finsight.models import (
@@ -11,6 +13,28 @@ from finsight.models import (
 )
 
 VERSION_ID = "v-2024-01"
+
+
+@pytest.fixture(autouse=True)
+def _tfidf_search_by_default(monkeypatch):
+    """Tests use the TF-IDF baseline unless they set SEARCH_BACKEND themselves.
+
+    So `pytest` passes on a machine where the embedding model has not been
+    downloaded yet. Embedding tests ask for the `embedding_model` fixture.
+    """
+    monkeypatch.setenv("SEARCH_BACKEND", "tfidf")
+
+
+@pytest.fixture(scope="session")
+def embedding_model():
+    """Skip locally if the embedding model is missing; fail in CI, which downloads it."""
+    from finsight.tools.chroma_search import DOWNLOAD_COMMAND, model_is_downloaded
+
+    if not model_is_downloaded():
+        message = f"Embedding model not downloaded. Run: {DOWNLOAD_COMMAND}"
+        if os.getenv("CI"):
+            pytest.fail(message)
+        pytest.skip(message)
 
 
 @pytest.fixture

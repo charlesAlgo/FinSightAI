@@ -47,7 +47,7 @@ Template for new records:
 
 ## ADR-004: TF-IDF plus query rewriting, no embeddings
 
-- **Status:** Proposed · **Owner:** Role B · **Date:** 2026-12-09
+- **Status:** Superseded by ADR-010 · **Owner:** Role B · **Date:** 2026-12-09
 - **Decision:** Keep scikit-learn TF-IDF with cosine similarity. Add per-facet query rewriting in FCAC wording.
 - **Gain:** Reproducible, fast, no second model.
 - **Cost:** Rewrite quality depends on a 7B model.
@@ -92,3 +92,14 @@ Template for new records:
 - **Gain:** Analyst questions are not stored (NFR-06).
 - **Cost:** No history between sessions; a crash loses the run.
 - **Limiting the cost:** Acceptable for a prototype.
+
+## ADR-010: Embedding search with ChromaDB, TF-IDF kept as the baseline
+
+- **Status:** Accepted · **Owner:** Role B · **Date:** 2026-12-13 · **Supersedes:** ADR-004
+- **Decision:** The default search embeds chunks and queries with all-MiniLM-L6-v2 (ONNX, on the CPU) and ranks them by cosine similarity in an in-memory ChromaDB collection (`ChromaPassageSearch`). TF-IDF (`PassageSearch`) stays as the baseline. `SEARCH_BACKEND` picks one: `chroma` (default) or `tfidf`. Per-facet query rewriting is unchanged and runs with both.
+- **Why:** The course requires embedding-based retrieval. Embeddings also match paraphrases that share few words with the FCAC text, which is the main weakness of TF-IDF.
+- **Cost:** A second model (about 80 MB) and the chromadb dependency. Approximate vector search would break NFR-07, and downloading the model on first use would break NFR-06.
+- **Limiting the cost:**
+  - *NFR-06:* the model is downloaded once at setup (`python -m finsight.tools.chroma_search --download`), like ingestion. During a run it is only read from disk; if it is missing, search stops with `EmbeddingModelMissing` instead of downloading it. Chroma telemetry is turned off. Embedding runs in-process, so no question leaves the machine.
+  - *NFR-07:* every chunk is scored (the snapshot has 138), scores are rounded to 6 decimals and ties are broken by chunk ID, the same rule as TF-IDF. Tests check the ranking against brute-force cosine similarity and across two separately built indexes. chromadb is pinned to `>=1.5,<2`.
+  - *Retrieval quality:* Recall@3 is measured for both backends, with and without query rewriting (`eval/run_eval.py`, [EVALUATION.md](EVALUATION.md)).

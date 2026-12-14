@@ -15,7 +15,7 @@
 
 ## 2. Labelled data
 
-- `eval/labels.json`: for each answerable test question, the facets and the chunk IDs that are relevant to each facet. Draft it at M1, **before** running the system, so the labels are not shaped by its output. The current file has 10 questions (Case 1 included) and 26 facets, labelled from `data/snapshot/chunks.json` before any search was run. Its `status` field stays `draft` until Role B has checked every facet, and `run_eval.py` marks results as provisional until then.
+- `eval/labels.json`: for each answerable test question, the facets and the chunk IDs that are relevant to each facet. Draft it at M1, **before** running the system, so the labels are not shaped by its output. The current file has 10 questions (Case 1 included) and 26 facets, labelled from `data/snapshot/chunks.json` before any search was run. Role B reviewed every facet against the chunk text on 13 December 2026 and set `status` to `reviewed`. The review made one change: Q05 F2 no longer lists chunk 0030, which names low-cost accounts as an option but does not say who they suit. `run_eval.py` marks results as provisional whenever `status` is not `reviewed`.
 - `eval/defective_drafts.json`: 10 drafts with known defects (uncited, unsupported, overstated, missing evidence), used to measure reviewer false approvals.
 
 ## 3. Running the evaluation
@@ -45,14 +45,14 @@ _Recorded on Sunday 13 December 2026, against tag `v2.0-rc`._
 
 ### Retrieval
 
-Run on 13 December 2026 with `python eval/run_eval.py`, Qwen2.5-7B-Instruct through Ollama, 10 questions and 26 facets. The labels are still `draft`, so these numbers are provisional until Role B reviews `eval/labels.json`. Three runs gave identical results for every facet.
+Run on 13 December 2026 with `python eval/run_eval.py`, Qwen2.5-7B-Instruct through Ollama, 10 questions and 26 facets, reviewed labels. Two runs gave identical results for every facet. The query rewrites come from the model, though, and they are not identical across Ollama sessions: with the earlier draft labels, embeddings with rewriting scored 0.59 in one session and 0.61 in another. Treat the second decimal of the rewriting row as noise.
 
 | Setting | TF-IDF (baseline) | Embeddings (ChromaDB, default) | Notes |
 | --- | --- | --- | --- |
-| Without query rewriting (v1 baseline) | 0.23 | 0.30 | One query, the original question, top 3, shared by all of the question's facets |
-| With query rewriting | 0.52 | **0.61** | Union of each rewritten query's top 3, per facet |
+| Without query rewriting (v1 baseline) | 0.21 | 0.28 | One query, the original question, top 3, shared by all of the question's facets |
+| With query rewriting | 0.49 | **0.59** | Union of each rewritten query's top 3, per facet |
 
-Target (NFR-02): an average of 0.80 or higher. **Not met by either backend.** Query rewriting roughly doubles recall for both backends, and embeddings beat TF-IDF on average in both settings. Embeddings are not better on every facet: with rewriting they score 0 on Q02 F2, Q02 F3 and Q03 F3, which TF-IDF finds. Both backends score 0 on Q10 F2 and F3, and at most 0.25 on Q01 F2, even with rewriting. Run `python eval/run_eval.py` for the breakdown per facet.
+Target (NFR-02): an average of 0.80 or higher. **Not met by either backend.** Query rewriting roughly doubles recall for both backends, and embeddings beat TF-IDF on average in both settings. Embeddings are not better on every facet: with rewriting they score 0 on Q02 F2 and Q03 F3, which TF-IDF finds. Both backends score 0 on Q01 F2, Q05 F2, Q10 F2 and Q10 F3, even with rewriting. Run `python eval/run_eval.py` for the breakdown per facet.
 
 ### Answer quality
 

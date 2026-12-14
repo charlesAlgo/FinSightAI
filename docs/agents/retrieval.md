@@ -66,11 +66,11 @@ If the team falls behind, the **first** item on the cut list drops the relevance
 
 ## Notes
 
-### Measured Recall@3 (13 December 2026, provisional: labels still `draft`)
+### Measured Recall@3 (13 December 2026, reviewed labels)
 
 | | TF-IDF | Embeddings |
 | --- | --- | --- |
-| Without rewriting | 0.23 | 0.30 |
-| With rewriting | 0.52 | 0.61 |
+| Without rewriting | 0.21 | 0.28 |
+| With rewriting | 0.49 | 0.59 |
 
 Neither reaches the NFR-02 target of 0.80. The details and method are in [EVALUATION.md](../EVALUATION.md#retrieval). `RetrievalAgent.rewrite_queries` is a separate static method so the evaluation calls exactly the prompt the agent uses.

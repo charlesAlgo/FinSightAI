@@ -7,7 +7,7 @@ Each requirement has a target and a way to check it. Role D records the results 
 | ID | Category | Requirement and target | How we check it | Result |
 | --- | --- | --- | --- | --- |
 | NFR-01 | Groundedness | 100% of factual claims in a released answer cite a passage that supports them | Manual audit of every released answer in the test set | _TBD_ |
-| NFR-02 | Retrieval quality | Average Recall@3 per facet of 0.80 or higher | `eval/run_eval.py` against labelled chunks | **Not met: 0.61** with the default setup (embeddings with query rewriting). TF-IDF with rewriting: 0.52. Without rewriting: 0.30 (embeddings), 0.23 (TF-IDF). Run on 13 Dec 2026 over 10 questions and 26 facets; three runs gave identical results. Provisional until `eval/labels.json` is reviewed. See [EVALUATION.md](EVALUATION.md#retrieval) |
+| NFR-02 | Retrieval quality | Average Recall@3 per facet of 0.80 or higher | `eval/run_eval.py` against labelled chunks | **Not met: 0.59** with the default setup (embeddings with query rewriting). TF-IDF with rewriting: 0.49. Without rewriting: 0.28 (embeddings), 0.21 (TF-IDF). Run on 13 Dec 2026 over 10 questions and 26 facets with the reviewed labels in `eval/labels.json`. Rewrites vary slightly between Ollama sessions (0.59 to 0.61 seen). See [EVALUATION.md](EVALUATION.md#retrieval) |
 | NFR-03 | Reviewer reliability | The reviewer approves no more than 1 of 10 seeded defective drafts | `eval/defective_drafts.json` | _TBD_ |
 | NFR-04 | Latency | Normal run: 60 s or less on the GPU laptop. Any run: 180 s or less | Timer in the run trace | _TBD_ |
 | NFR-05 | Bounded execution | At most 2 revisions, 1 extra retrieval and 12 model calls. Every run ends in release or limitation | Router unit tests; counters in the trace | _TBD_ |

@@ -67,7 +67,7 @@ Target (NFR-02): an average of 0.80 or higher. **Not met by either backend.** Qu
 
 | Case | Route taken | Model calls | Time (s) | Pass? |
 | --- | --- | --- | --- | --- |
-| 1. Compare fee structures | plan → retrieve → (write → review) ×3 → limitation | 9 | 70 to 73 | **No.** 7 of 8 runs ended in a limitation that released no claim. 1 run was released after the first review (5 calls) |
+| 1. Compare fee structures | plan → retrieve → (write → review) ×3 → limitation | 9 | 70 to 73 | **No** with the old Planner prompt: 7 of 8 runs ended in a limitation that released no claim. **With the Planner prompt fix, 2 of 2 runs were released** after the first review: plan → retrieve → write → review → release, 5 calls, 39 to 42 s |
 | 2. Overstated claim | | | | |
 | 3. Missing price | | | | |
 | 4. Missing evidence | | | | |
@@ -75,7 +75,7 @@ Target (NFR-02): an average of 0.80 or higher. **Not met by either backend.** Qu
 
 Cases 1 and 5 ran on 13 December 2026 with Qwen2.5-7B-Instruct through Ollama, on an RTX 4070 Ti SUPER, with the default embedding search.
 
-**Why Case 1 fails.** The Planner finds the three designed facets. In the first evidence packet, 5 of the 8 passages are for F3, the excess charges. The 2 passages for F1, the transaction volume (chunks 0112 and 0119), are not among the F1 chunks labelled relevant in `eval/labels.json`. The reviewer marks every claim `UNSUPPORTED` or `UNCITED`, including a claim that does cite chunk 0102. It lists F1 under `missing_facets` and approves no claim. No issue has the type `MISSING_EVIDENCE`, so the router never sends the run back to Retrieval: it revises twice, stops at the revision limit and releases nothing. In the one released run, the claims only restated the facets ("... should be compared") and did not say what the article says. Most of the causes lie in the reviewer and the router (Roles D and E). Retrieval (Role B) and Writer (Role C) contribute too.
+**Why Case 1 fails.** The Planner finds the three designed facets. In the first evidence packet, 5 of the 8 passages are for F3, the excess charges. The 2 passages for F1, the transaction volume (chunks 0112 and 0119), are not among the F1 chunks labelled relevant in `eval/labels.json`. The reviewer marks every claim `UNSUPPORTED` or `UNCITED`, including a claim that does cite chunk 0102. It lists F1 under `missing_facets` and approves no claim. No issue has the type `MISSING_EVIDENCE`, so the router never sends the run back to Retrieval: it revises twice, stops at the revision limit and releases nothing. In the one released run, the claims only restated the facets ("... should be compared") and did not say what the article says. Most of the causes lie in the reviewer and the router (Roles D and E). Retrieval (Role B) and Writer (Role C) contribute too. After the Planner prompt fix, the facets are worded differently, and both runs so far were released. That is too few runs to call the problem fixed: the reviewer and router issues above still apply.
 
 ### Human audit
 

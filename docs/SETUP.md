@@ -60,7 +60,7 @@ ruff check . && pytest
    SEARCH_BACKEND=chroma
    ```
 
-**Context window.** The design assumes an 8k context. Ollama's default context window may be smaller. Role C sets it explicitly (for example with a Modelfile containing `PARAMETER num_ctx 8192`) and records the chosen value here.
+**Context window: 4,096 tokens, Ollama's default, which is enough.** The design assumed 8k. On 13 December 2026, the largest prompt in any agent call was 1,443 tokens (the reviewer's first check in Case 1), and the largest output was 383 tokens. So every call uses less than half of the window, and no prompt is truncated. The evidence cap of 8 passages keeps prompts at this size. To see the value, run `ollama ps` during a run and read the CONTEXT column. To raise it, set `OLLAMA_CONTEXT_LENGTH=8192` for the Ollama server and restart it.
 
 ## 4. Colab (backup GPU)
 
@@ -69,7 +69,18 @@ The notebook `notebooks/colab_ollama.ipynb` (Role C, M1) installs Ollama in a Co
 - Use Colab for **test questions only**. Real analyst enquiries run only on the local machine (NFR-06).
 - A GPU is not guaranteed on the free tier, and sessions time out. Keep the laptop as the primary machine.
 
-_Role C: add the exact notebook steps once the notebook is merged._
+Notebook steps, one cell each, in order:
+
+1. In Colab, choose **Runtime > Change runtime type > T4 GPU**. Then run the first cell: it prints `nvidia-smi` and installs Ollama.
+2. Start `ollama serve` in the background, and wait until `/api/tags` answers.
+3. `ollama pull qwen2.5:7b-instruct`, the same model as on the laptop.
+4. Clone the repository and run `pip install -e ".[dev]"`.
+5. `python -m finsight.tools.chroma_search --download`: the embedding model, a setup step (ADR-010).
+6. Set `LLM_BASE_URL=http://localhost:11434/v1` and `MODEL_NAME=qwen2.5:7b-instruct`. Inside Colab, Ollama runs on the same VM, so the URL is `localhost`.
+7. Smoke-test JSON mode with one chat request.
+8. Run `pytest` (unit tests), then `pytest tests/test_writer_llm.py -m llm` (real-model Writer test), then `python demo_chroma.py`.
+
+To run the evaluation in Colab, add a cell with `!python eval/run_eval.py`. Colab timings have not been measured yet (NFR-12, [COST.md](COST.md#3-hardware-and-time-per-run)).
 
 ## 5. Run the app
 

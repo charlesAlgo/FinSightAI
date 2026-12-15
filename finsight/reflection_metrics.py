@@ -118,8 +118,6 @@ def aggregate_reflection_metrics(runs: list[ReflectionMetrics]) -> dict:
         "claim_support_rate": _ratio(total_supported, total_claims),
         "facet_coverage": _ratio(total_covered, total_facets),
         "first_pass_release_rate": _ratio(first_pass, len(runs)),
-        "mean_revisions": round(
-            sum(r.revisions_used for r in runs) / len(runs), 2
-        ),
+        "mean_revisions": round(sum(r.revisions_used for r in runs) / len(runs), 2),
         "issue_counts": issue_counts,
     }

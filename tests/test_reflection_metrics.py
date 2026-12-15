@@ -62,15 +62,25 @@ class ReflectionMetricsTests(unittest.TestCase):
 
     def test_uncovered_facet_blocks_release(self):
         draft = Draft(claims=[_draft().claims[0]])
-        metrics = compute_reflection_metrics(draft, _verdict(supported=["C1"]), _facets())
+        metrics = compute_reflection_metrics(
+            draft, _verdict(supported=["C1"]), _facets()
+        )
         self.assertEqual(metrics.covered_facets, 1)
         self.assertEqual(metrics.facet_coverage, 0.5)
         self.assertFalse(metrics.release_ready)
 
     def test_issue_counts_and_unresolved(self):
         issues = [
-            ReviewIssue(claim_id="C1", issue_type=IssueType.OVERSTATED, feedback="Too strong."),
-            ReviewIssue(claim_id="C2", issue_type=IssueType.MISSING_EVIDENCE, feedback="Need source."),
+            ReviewIssue(
+                claim_id="C1",
+                issue_type=IssueType.OVERSTATED,
+                feedback="Too strong.",
+            ),
+            ReviewIssue(
+                claim_id="C2",
+                issue_type=IssueType.MISSING_EVIDENCE,
+                feedback="Need source.",
+            ),
         ]
         verdict = _verdict(approved=False, supported=[], issues=issues)
         metrics = compute_reflection_metrics(_draft(), verdict, _facets())
@@ -86,7 +96,9 @@ class ReflectionMetricsTests(unittest.TestCase):
         self.assertFalse(metrics.release_ready)
 
     def test_revisions_are_recorded(self):
-        metrics = compute_reflection_metrics(_draft(), _verdict(), _facets(), revisions_used=2)
+        metrics = compute_reflection_metrics(
+            _draft(), _verdict(), _facets(), revisions_used=2
+        )
         self.assertEqual(metrics.revisions_used, 2)
         self.assertTrue(metrics.release_ready)
 
@@ -94,7 +106,10 @@ class ReflectionMetricsTests(unittest.TestCase):
         runs = [
             compute_reflection_metrics(_draft(), _verdict(), _facets()),
             compute_reflection_metrics(
-                _draft(), _verdict(approved=False, supported=["C1"]), _facets(), revisions_used=1
+                _draft(),
+                _verdict(approved=False, supported=["C1"]),
+                _facets(),
+                revisions_used=1,
             ),
         ]
         summary = aggregate_reflection_metrics(runs)

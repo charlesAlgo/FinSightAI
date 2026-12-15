@@ -63,15 +63,24 @@ Planner -> Retrieval -> Writer -> Reflection
 
 1. The Writer produces a `Draft` of cited claims.
 2. The Reflection Agent reviews every claim against its cited passage and
-   returns a `Verdict`.
+   returns a `Verdict`. A claim verified in the previous review stays verified
+   (see [agents/reflection.md](agents/reflection.md)).
 3. `validate_review()` enforces structural invariants: citations must point to
    available passages, claim IDs must be unique, and every planned facet must
    be covered.
-4. `compute_reflection_metrics()` records the outcome of that pass.
-5. If the verdict is not release-ready, the graph routes back to the Writer or
-   Retrieval; `revisions_used` is passed into the next metrics record.
-6. The run ends in a release or a limitation. `aggregate_reflection_metrics()`
-   rolls the records up for the evaluation report.
+4. If the verdict is not release-ready, the graph routes back to the Writer or
+   Retrieval.
+5. The run ends in a release or a limitation.
+6. `python -m eval.run_cases --backend chroma --output eval/cases-local.json`
+   calls `compute_reflection_metrics()` on each case's final draft, verdict and
+   facets, with the run's revision count, and stores the result as
+   `reflection_metrics`. It then stores `aggregate_reflection_metrics()` over
+   all cases as `reflection_summary` and prints both. The app does not compute
+   them.
+
+A question the Planner correctly refuses (Cases 3 and 5) has no claims, so it
+counts as not released: it lowers the first-pass release rate even though the
+refusal is the right outcome. Read that rate over answerable questions only.
 
 ## Interpretation guide
 

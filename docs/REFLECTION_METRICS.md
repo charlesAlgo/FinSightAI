@@ -74,6 +74,42 @@ To make the metrics live later, three changes are needed:
 
 Until those changes land, describe this as an offline evaluation layer in the report and demo.
 
+## Worked example (illustrative)
+
+The numbers below are fabricated to show how the formulas apply. They are not measured results and must not be quoted as findings.
+
+Suppose a run produces four cited claims across three answerable facets, and the reviewer returns this verdict:
+
+- Four claims written: `c1`, `c2`, `c3`, `c4`.
+- Supported claims: `c1`, `c2`, `c3`. Claim `c4` is marked `OVERSTATED`.
+- Facets covered by supported claims: two of three; the third facet had only `c4` behind it.
+- Revisions used before the run ended: one.
+- Final verdict: not release-ready, because one issue remains open.
+
+Computation:
+
+- Claim support rate = 3 / 4 = `0.75`
+- Facet coverage = 2 / 3 = `0.6667`
+- Unresolved issues = 1 (`OVERSTATED`)
+- Release readiness = false
+
+Interpretation: the answer is mostly grounded but overstates one claim, and that same claim was the only support for a facet. The likely fix is Writer prompting plus targeted retrieval for the uncovered facet, not a wholesale rewrite. If this pattern repeats across runs, the issue mix will show `OVERSTATED` dominating, which points at the Writer.
+
+Aggregate view: if ten such runs were recorded and only two released on the first pass, the first-pass release rate would be 2 / 10 = `0.20`, with a mean of however many revisions the ten runs used in total divided by ten.
+
+## Evaluation protocol
+
+A small, fixed protocol is enough to produce defensible numbers:
+
+1. Choose a fixed suite of eight questions that exercise different facet counts and evidence availability. Keep the same suite for every comparison.
+2. Run each question once through the normal pipeline, saving the final `Draft`, `Verdict`, and `Facet` objects.
+3. Compute per-run metrics from those saved objects using `compute_reflection_metrics()`.
+4. Record the run count and the per-run table, then call `aggregate_reflection_metrics()` for the summary.
+5. Manually spot-check roughly 20 percent of supported claims against their cited passages. Report how many spot-checks disagreed with the reviewer.
+6. Report first-pass release rate with the sample size, for example "2 of 8 first-pass releases," not just a percentage.
+
+This protocol is deliberately modest. Eight runs will not support strong statistical claims, but they will show whether the reflection loop changes outcomes and where it fails.
+
 ## Interpretation guide
 
 - A high support rate with low facet coverage means the system writes safe but incomplete answers. The fix is usually retrieval, not the reviewer.

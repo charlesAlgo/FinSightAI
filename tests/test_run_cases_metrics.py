@@ -1,7 +1,14 @@
 """The case runner reports reflection metrics for each run (docs/REFLECTION_METRICS.md)."""
 
-from eval.run_cases import reflection_metrics
+import sys
+from pathlib import Path
+
 from finsight.models import Claim, Draft, Facet, IssueType, ReviewIssue, Verdict
+
+# eval/run_cases.py imports app.backend, so the repository root must be importable
+# (plain `pytest`, as in CI, does not add it).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from eval.run_cases import reflection_metrics  # noqa: E402
 
 
 def test_metrics_for_a_partial_answer():

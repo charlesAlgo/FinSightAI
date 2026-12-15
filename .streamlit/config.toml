@@ -1,0 +1,6 @@
+# Streamlit reads this file when the app is started from the repository root.
+
+[browser]
+# Streamlit sends anonymous usage statistics by default. FinSight makes no
+# external call during a run (NFR-06), so they are turned off.
+gatherUsageStats = false

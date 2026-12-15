@@ -88,6 +88,8 @@ To run the evaluation in Colab, add a cell with `!python eval/run_eval.py`. The 
 streamlit run app/streamlit_app.py
 ```
 
+Run it from the repository root, so Streamlit reads `.streamlit/config.toml`, which turns off its usage statistics (NFR-06).
+
 The first time, build the knowledge base from the FCAC snapshot (see [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)).
 
 ## 6. Run the tests

@@ -92,10 +92,29 @@ The research analyst is the only user. The only knowledge source is one dated sn
 
 ### Integration and evaluation (Part E)
 
-The Streamlit sidebar identifies the active retrieval engine. The original TF-IDF backend
-ChromaDB is the default retrieval backend. Set `SEARCH_BACKEND=tfidf`
-in the shell to use the TF-IDF baseline for comparison.
-Chroma's default embedding model may need a one-time download during index preparation; use
-TF-IDF for offline runs until the embedding model is cached and verify privacy before real enquiries.
+The Streamlit sidebar identifies the active retrieval engine. ChromaDB embeddings are the
+default (ADR-010); set `SEARCH_BACKEND=tfidf` in the shell to use the TF-IDF baseline for
+comparison. The embedding model is downloaded once at setup
+(`python -m finsight.tools.chroma_search --download`); during a run it is only read from disk.
 The Run trace expander shows executed nodes, elapsed time per node and cumulative model calls.
 See [Part E verification](docs/PART_E_VERIFICATION.md) for real-model tests, evaluation and release gates.
+
+## Status at submission (15 December 2026)
+
+Measured with Qwen2.5-7B-Instruct through Ollama and ChromaDB search. Details are in
+[EVALUATION.md](docs/EVALUATION.md) and [NFR.md](docs/NFR.md).
+
+- **Works:**
+  - All five design cases pass the case runner's checks: an answer with citations, the revision loop, the re-retrieval loop, and two scope refusals.
+  - Of the 10 eval questions, 6 are fully answered, 3 partly (the answer names the facets it could not verify) and 1 not at all.
+  - Every run stays within the call budget and the 180 s limit.
+  - CI is green.
+- **Known issues:**
+  - Recall@3 is 0.59, against a target of 0.80 (NFR-02).
+  - The reviewer's false-approval rate (NFR-03) and groundedness (NFR-01, human audit) were not measured.
+  - Q07 (ATM fees) releases no answer, because list items are stored as chunks without their heading ([retrieval.md](docs/agents/retrieval.md)).
+  - Q09 misses the multi-product discount ([planner.md](docs/agents/planner.md)).
+  - Results vary between machines and Ollama sessions, so each figure is one sample (NFR-07).
+  - A model-call error ends a run in a limitation; this happened once in Case 2.
+  - 1 real-model test failed once in 7 runs and could not be reproduced.
+  - `finsight/evaluation.py` is not used by `eval/run_eval.py`, and expects a `question["id"]` field the labels do not have.

@@ -58,10 +58,10 @@ Target (NFR-02): an average of 0.80 or higher. **Not met by either backend.** Qu
 
 | Metric | Result | Target met? |
 | --- | --- | --- |
-| Groundedness | _TBD_ | |
-| Facet coverage | _TBD_ | |
-| Reviewer false approvals | _TBD_ / 10 | |
-| Loop recovery | _TBD_ | |
+| Groundedness | **Not measured**: no human audit of released claims (see below) | Unknown |
+| Facet coverage | **21 of 22 facets (95%)** answered or named as a gap, in the 10-question run of 15 December 2026 with all fixes. The miss is Q07, which releases nothing and does not name its facet. Counted from the run output, not by a human | No (target 100%) |
+| Reviewer false approvals | **Not measured**: `eval/defective_drafts.json` was not created | Unknown |
+| Loop recovery | **Both loops recover.** Case 2: the planted overstatement is flagged, revised once and released (2 of 2 reruns, 15 Dec). Case 4: missing evidence is flagged, one extra retrieval recovers the removed chunk, and the answer is released (see [Test cases](#test-cases)) | Yes |
 
 ### Test cases
 
@@ -107,7 +107,7 @@ Q04 is now released (2 cited claims, 5 calls, 26 s), and Q05 is partly answered 
 
 ### Human audit
 
-_Role D and one other member: list each held-out answer, claim by claim, with supported / not supported._
+**Not done before submission.** No team member audited the held-out answers claim by claim, so groundedness (NFR-01) is not measured. The released answers from the 15 December runs are reproducible with `python -m eval.run_cases --backend chroma` and the 10 questions in `eval/labels.json`, if an audit is done later.
 
 ## Part E verification update
 

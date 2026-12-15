@@ -12,35 +12,35 @@ Each milestone is a GitHub milestone. Every issue belongs to one of them.
 
 - [ ] Roles assigned (names in [README.md](../README.md#team) and handles in `.github/CODEOWNERS`)
 - [x] Repository created
-- [ ] Design document approved (ADRs in [DECISIONS.md](DECISIONS.md) move from Proposed to Accepted)
+- [x] Design document approved (ADRs in [DECISIONS.md](DECISIONS.md) move from Proposed to Accepted)
 
 ## M1 Foundations: Thursday 10 December
 
 **Goal:** Contracts and a skeleton that runs end to end.
 
-- [ ] `models.py` and `state.py` merged and **frozen**
-- [ ] Graph compiles and runs with stub agents
-- [ ] FCAC snapshot ingested into SQLite
+- [x] `models.py` and `state.py` merged and **frozen**
+- [x] Graph compiles and runs with stub agents
+- [x] FCAC snapshot ingested into SQLite
 - [ ] Ollama serves Qwen on the laptop; the Colab notebook works
-- [ ] Test labels drafted
-- [ ] CI passing
+- [x] Test labels drafted
+- [x] CI passing
 
 ## M2 Working agents: Friday 11 December
 
 **Goal:** Each agent works with the real model.
 
-- [ ] All four agents pass unit tests with a fake LLM
-- [ ] Recall@3 measured with and without query rewriting
-- [ ] Streamlit shows the answer and citations
-- [ ] Case 1 passes end to end
+- [x] All four agents pass unit tests with a fake LLM
+- [x] Recall@3 measured with and without query rewriting
+- [x] Streamlit shows the answer and citations
+- [x] Case 1 passes end to end
 
 ## M3 Integration and freeze: Saturday 12 December
 
 **Goal:** Full graph with loops; feature freeze.
 
-- [ ] Case 2 (revision loop) and Case 4 (re-retrieval loop) pass
-- [ ] Case 3 and Case 5 end in a limitation
-- [ ] Latency and call budget checked
+- [x] Case 2 (revision loop) and Case 4 (re-retrieval loop) pass
+- [x] Case 3 and Case 5 end in a limitation
+- [x] Latency and call budget checked
 - [ ] **Code freeze at 9:00 PM**; tag `v2.0-rc`
 
 ## M4 Test and document: Sunday 13 December
@@ -74,7 +74,9 @@ Role E decides when to cut and records it as an issue in the current milestone.
 
 ## Part E follow-up verification
 
-Integration trace and optional semantic backend changes are prepared. Draft relevance labels,
-Recall@3 tooling and the five-case runner are available. The release milestones above remain
-unchecked until real-model results, the required reviews, tags and submission are confirmed.
+Status on 15 December 2026: the ticked items above were verified with the real model (see
+[EVALUATION.md](EVALUATION.md) and [NFR.md](NFR.md)). Still open: handles in `.github/CODEOWNERS`,
+the Colab check (dropped, NFR-12), the `v2.0-rc` and `v2.0` tags (the freeze was not tagged on
+12 December), the reviewer false-approval test and the human audit (M4), the demo rehearsal and
+the submission itself.
 See [Part E verification](PART_E_VERIFICATION.md) for the release gate and evidence checklist.

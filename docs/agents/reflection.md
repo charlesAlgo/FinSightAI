@@ -44,4 +44,7 @@ When the limits are reached, the run ends in `limitation`. Only the claims in `s
 
 ## Notes
 
-_Role D: add prompt notes and the measured false-approval rate here._
+- **False-approval rate: not measured.** `eval/defective_drafts.json` was not created before submission (NFR-03).
+- **Verified claims stay verified** (15 December 2026). The model used to reject, in a later round, sentences it had verified earlier with the same text and citations, so limitations released nothing. See Job above and [EVALUATION.md](../EVALUATION.md#test-cases).
+- **The reviewer also judges a claim against its facet.** The prompt asks whether the claim "addresses its facet", so a facet that asks for more than the article holds (for example "typical fee structure") gets faithful claims rejected. The Planner now writes narrower facets ([planner.md](planner.md), failure mode 3), but the reviewer prompt is unchanged.
+- **Prompt notes.** Each claim is sent with only its own cited passages, not the whole evidence packet, so the small model does not have to cross-reference IDs. The prompt's examples teach that a faithful restatement is supported and that changing "may" into "always" is `OVERSTATED`.

@@ -91,6 +91,18 @@ All five cases ran twice on 14 December 2026 with `python -m eval.run_cases --ba
 
 The five design cases still pass the runner's checks after the fix. A first version that sent only the new claims to the model made the reviewer stricter: in Case 4 it rejected the recovered F3 claim, which it approves when it sees all three claims together, so the fix keeps the full context. Q04 and Q05 still release nothing because no claim is ever verified. Their planned facets ask for things the article does not cover (Q05 copies a line of the Planner's topic list), which is a Planner problem. Answers vary between Ollama sessions, so each "After" figure is one sample.
 
+**Planner facet fix (15 December 2026).** The Planner now bases facets on the question alone and never copies the topic list into them (see [agents/planner.md](agents/planner.md)). The same 10 questions, same setup, one run each:
+
+| | `c8dbcf3` | + verified claims fix | + Planner facet fix |
+| --- | --- | --- | --- |
+| Fully released | 4 of 10 | 4 of 10 | **6 of 10** |
+| Limited, but with verified claims shown | 1 | 4 | 3 |
+| **Limited with no answer at all** | **5** | **2** (Q04, Q05) | **1** (Q07) |
+| Claims shown to the analyst | 12 | 17 | 18 |
+| Average and slowest run | 52 s, 85 s | 54 s, 83 s | **37 s, 60 s** |
+
+Q04 is now released (2 cited claims, 5 calls, 26 s), and Q05 is partly answered (the definition, with "who they suit" listed as unverified). Q07 now releases nothing: its single facet produced queries that match only the list heading "To reduce ATM withdrawal fees:", not the tips under it (see [agents/retrieval.md](agents/retrieval.md)). The five design cases pass the runner's checks. Case 2 failed once, when the rewrite call returned an error and the run ended in a limitation as designed, then passed in 2 of 2 reruns, in 7 calls instead of 9.
+
 **Why Case 1 failed before the fixes (13 December).** The Planner finds the three designed facets. In the first evidence packet, 5 of the 8 passages are for F3, the excess charges. The 2 passages for F1, the transaction volume (chunks 0112 and 0119), are not among the F1 chunks labelled relevant in `eval/labels.json`. The reviewer marks every claim `UNSUPPORTED` or `UNCITED`, including a claim that does cite chunk 0102. It lists F1 under `missing_facets` and approves no claim. No issue has the type `MISSING_EVIDENCE`, so the router never sends the run back to Retrieval: it revises twice, stops at the revision limit and releases nothing. In the one released run, the claims only restated the facets ("... should be compared") and did not say what the article says. Most of the causes lie in the reviewer and the router (Roles D and E). Retrieval (Role B) and Writer (Role C) contribute too. After the Planner prompt fix, the facets are worded differently, and both runs so far were released. The router now also sends a run back to Retrieval when the reviewer lists `missing_facets`, not only for `MISSING_EVIDENCE` issues (#13, merged in #24). Case 4 above shows that loop working.
 
 ### Human audit

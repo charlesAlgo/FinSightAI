@@ -79,6 +79,18 @@ All five cases ran twice on 14 December 2026 with `python -m eval.run_cases --ba
 
 **Why Case 2 fails.** The reviewer catches the defect, which is the point of the case, but it is not consistent across rounds: it rejects sentences in round 2 that it approved in round 1, with the same wording and the same citations. The same F2 and F3 sentences were approved in Case 1. A second cause is in the end node: `limitation_node` keeps only the claims approved in the *final* review, so the two claims approved in round 1 are lost and the analyst gets no answer. Possible fixes, not applied: re-review only the claims that changed, and let the limitation release claims approved in any round whose text has not changed since.
 
+**Fix: verified claims stay verified (15 December 2026).** A claim the reviewer verified stays verified while the Writer keeps it unchanged. The model still sees every claim, but cannot un-verify one, and a review with no new claim makes no model call. A limitation therefore releases every verified claim, and now names the planned facets it could not answer instead of showing the Planner's scope summary. The table shows the 10 questions in `eval/labels.json`, run end to end with `--backend chroma` on an RTX 4070 Ti SUPER, one run per question:
+
+| | Before (`c8dbcf3`, 2 runs, identical) | After the fix |
+| --- | --- | --- |
+| Fully released | 4 of 10 | 4 of 10 |
+| Limited, but with verified claims shown | 1 of 10 | 4 of 10 |
+| **Limited with no answer at all** | **5 of 10** | **2 of 10** (Q04, Q05) |
+| Claims shown to the analyst | 12 | 17 |
+| Slowest run | 85 s | 83 s |
+
+The five design cases still pass the runner's checks after the fix. A first version that sent only the new claims to the model made the reviewer stricter: in Case 4 it rejected the recovered F3 claim, which it approves when it sees all three claims together, so the fix keeps the full context. Q04 and Q05 still release nothing because no claim is ever verified. Their planned facets ask for things the article does not cover (Q05 copies a line of the Planner's topic list), which is a Planner problem. Answers vary between Ollama sessions, so each "After" figure is one sample.
+
 **Why Case 1 failed before the fixes (13 December).** The Planner finds the three designed facets. In the first evidence packet, 5 of the 8 passages are for F3, the excess charges. The 2 passages for F1, the transaction volume (chunks 0112 and 0119), are not among the F1 chunks labelled relevant in `eval/labels.json`. The reviewer marks every claim `UNSUPPORTED` or `UNCITED`, including a claim that does cite chunk 0102. It lists F1 under `missing_facets` and approves no claim. No issue has the type `MISSING_EVIDENCE`, so the router never sends the run back to Retrieval: it revises twice, stops at the revision limit and releases nothing. In the one released run, the claims only restated the facets ("... should be compared") and did not say what the article says. Most of the causes lie in the reviewer and the router (Roles D and E). Retrieval (Role B) and Writer (Role C) contribute too. After the Planner prompt fix, the facets are worded differently, and both runs so far were released. The router now also sends a run back to Retrieval when the reviewer lists `missing_facets`, not only for `MISSING_EVIDENCE` issues (#13, merged in #24). Case 4 above shows that loop working.
 
 ### Human audit

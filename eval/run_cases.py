@@ -10,6 +10,11 @@ from pathlib import Path
 from app.backend import build_pipeline
 from finsight.graph import run_detailed
 from finsight.models import IssueType
+from finsight.reflection_metrics import (
+    ReflectionMetrics,
+    aggregate_reflection_metrics,
+    compute_reflection_metrics,
+)
 
 FEE = (
     "What should I compare when researching a fixed monthly chequing package "
@@ -137,6 +142,16 @@ def assess(case, result, events, fault):
     return ok, "Verify the recovered citation supports the originally missing facet."
 
 
+def reflection_metrics(result) -> ReflectionMetrics:
+    """Reflection metrics for the final review of one run (docs/REFLECTION_METRICS.md)."""
+    return compute_reflection_metrics(
+        result.get("draft"),
+        result.get("verdict"),
+        result.get("facets") or [],
+        result.get("revision_count", 0),
+    )
+
+
 def run_case(pipeline, case):
     events, fault = [], {}
     names = ("plan", "retrieve", "write", "review")
@@ -164,6 +179,7 @@ def run_case(pipeline, case):
         "revision_count": result["revision_count"],
         "retrieval_count": result["retrieval_count"],
         "trace": result["trace"],
+        "reflection_metrics": reflection_metrics(result).as_dict(),
         "fault_injection": fault,
         "response": serial(result["final_response"]),
         "facets": serial(result["facets"]),
@@ -197,7 +213,23 @@ def main():
                 row = {"case": case, "structural_pass": False, "error": str(exc)}
             result["cases"].append(row)
             args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-            print(f"Case {case}: structural_pass={row['structural_pass']}", flush=True)
+            line = f"Case {case}: structural_pass={row['structural_pass']}"
+            if "reflection_metrics" in row:
+                m = row["reflection_metrics"]
+                line += (
+                    f" | claim support {m['claim_support_rate']:.2f}"
+                    f", facet coverage {m['facet_coverage']:.2f}"
+                    f", revisions {m['revisions_used']}"
+                )
+            print(line, flush=True)
+        records = [
+            ReflectionMetrics(**row["reflection_metrics"])
+            for row in result["cases"]
+            if "reflection_metrics" in row
+        ]
+        result["reflection_summary"] = aggregate_reflection_metrics(records)
+        args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(f"Reflection summary: {result['reflection_summary']}", flush=True)
     return 0 if all(row["structural_pass"] for row in result["cases"]) else 1
 
 

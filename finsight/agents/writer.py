@@ -37,7 +37,11 @@ def normalize_draft(draft: Draft, state: dict) -> Draft | None:
         ]
     covered = {c.facet_id for c in preserved}
     claims = list(preserved)
+    # A new claim never takes the ID of a claim the last review verified, even one
+    # dropped here. ReflectionAgent relies on this: a verified ID means unchanged text.
     used_ids = {c.claim_id for c in claims}
+    if verdict is not None:
+        used_ids |= set(verdict.supported_claim_ids)
     for claim in draft.claims:
         if claim.facet_id not in facet_ids or claim.facet_id in covered:
             continue

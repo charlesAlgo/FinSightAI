@@ -72,6 +72,29 @@ def validate_review(verdict: Verdict, draft: Draft, state: dict) -> Verdict:
     )
 
 
+def verified_claim_ids(state: dict) -> set[str]:
+    """IDs of the claims the previous review verified.
+
+    WriterAgent.normalize_draft copies these claims unchanged into the next draft
+    and never gives their IDs to new claims, so a verified ID still means the same
+    text and citations. Re-reviewing them only adds noise: the model sometimes
+    rejects a sentence it verified one round earlier, and a limitation then
+    releases nothing.
+    """
+    verdict = state.get("verdict")
+    if verdict is None:
+        return set()
+    return set(verdict.supported_claim_ids) - {i.claim_id for i in verdict.issues}
+
+
+def keep_verified(draft: Draft | None, state: dict) -> Verdict:
+    """The verdict when the model cannot review: not approved, and no issues, so the
+    router ends the run in a limitation, which still releases the verified claims."""
+    verified = verified_claim_ids(state)
+    kept = [c.claim_id for c in draft.claims if c.claim_id in verified] if draft else []
+    return Verdict(approved=False, issues=[], missing_facets=[], supported_claim_ids=kept)
+
+
 class ReflectionAgent(BaseAgent):
     def __init__(self, client_factory=LLMClient, max_model_calls: int = 12):
         self.client_factory = client_factory
@@ -83,9 +106,7 @@ class ReflectionAgent(BaseAgent):
         remaining = self.max_model_calls - calls
         if remaining <= 0:
             return {
-                "verdict": Verdict(
-                    approved=False, issues=[], missing_facets=[], supported_claim_ids=[]
-                ),
+                "verdict": keep_verified(state.get("draft"), state),
                 "model_calls": self.max_model_calls,
             }
 
@@ -98,6 +119,16 @@ class ReflectionAgent(BaseAgent):
                 ),
                 "model_calls": calls,
             }
+
+        # Claims verified in the last review stay verified. The model still sees every
+        # claim, so it judges new claims in the same context as before, but it cannot
+        # un-verify an unchanged claim. With no new claim, no call is needed.
+        verified = verified_claim_ids(state)
+        kept = [c.claim_id for c in draft.claims if c.claim_id in verified]
+        to_review = [c for c in draft.claims if c.claim_id not in verified]
+        if not to_review:
+            verdict = Verdict(approved=True, issues=[], missing_facets=[], supported_claim_ids=kept)
+            return {"verdict": validate_review(verdict, draft, state), "model_calls": calls}
 
         client = self.client_factory(remaining)
         evidence = {p.chunk_id: p for p in state.get("evidence") or []}
@@ -121,15 +152,18 @@ class ReflectionAgent(BaseAgent):
         user_msg = json.dumps({"claims": claims_data})
 
         try:
-            verdict = client.complete_json(PROMPT, user_msg, Verdict)
+            reviewed = client.complete_json(PROMPT, user_msg, Verdict)
         except ModelFailure:
-            return {
-                "verdict": Verdict(
-                    approved=False, issues=[], missing_facets=[], supported_claim_ids=[]
-                ),
-                "model_calls": calls + client.calls,
-            }
+            return {"verdict": keep_verified(draft, state), "model_calls": calls + client.calls}
 
+        review_ids = {c.claim_id for c in to_review}
+        verdict = Verdict(
+            approved=reviewed.approved,
+            issues=[i for i in reviewed.issues if i.claim_id not in verified],
+            missing_facets=reviewed.missing_facets,
+            supported_claim_ids=kept
+            + [cid for cid in reviewed.supported_claim_ids if cid in review_ids],
+        )
         verdict = validate_review(verdict, draft, state)
 
         return {

@@ -29,6 +29,15 @@ For an in-scope question return answerable=true and 1–4 distinct, searchable
 facets that together cover the requested information. Use IDs F1, F2, ... in
 order. Give each a short description and answerable=true. A facet describes
 what evidence to seek. Retrieval will check whether that evidence exists.
+Base every facet on the question alone. Write each facet as a short phrase
+that names one thing the question asks, in the question's own words, for
+example "how electronic alerts help avoid fees". Use as few facets as the
+question needs: a question that asks one thing gets one facet, and each part
+of a question that asks several things gets its own facet. The topic list
+above is only for deciding scope: never copy its wording into a facet. Do not
+add details the question did not ask for, such as typical fee amounts, fee
+structures, examples of accounts or products, or comparisons by transaction
+volume.
 For a fixed monthly package versus pay-per-transaction comparison, plan three
 facets: expected transaction volume, services included in the package, and
 charges for transactions over the package allowance.

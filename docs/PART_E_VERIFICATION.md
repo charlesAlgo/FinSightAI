@@ -1,7 +1,8 @@
 # Part E integration and release verification
 
 Scope: follow-up to the supplied main snapshot `6661ad0a6b15e2be4d8f07713d9cd596962a38aa`.
-The patch does not change frozen interfaces or prompts. The default remains TF-IDF.
+The patch does not change frozen interfaces. The default search is ChromaDB embeddings (ADR-010);
+TF-IDF is the baseline.
 This work is prepared for team review; it is not evidence that release or submission happened.
 
 ## 1. Local verification (Windows PowerShell)
@@ -57,9 +58,12 @@ Compare evidence IDs across repeat runs. Don't mark results passed just because 
 ## 3. Recall@3 and full evaluation
 
 ```powershell
-python -m eval.run_eval --baseline-only --output eval/baseline-local.json
-python -m eval.run_eval --backend both --output eval/retrieval-local.json
+python eval/run_eval.py --suite retrieval --no-rewrite > eval/baseline-local.md   # no model needed
+python eval/run_eval.py --suite retrieval > eval/retrieval-local.md               # needs Ollama
 ```
+
+`run_eval.py` scores both backends (TF-IDF and ChromaDB) in one run and prints Markdown. It
+accepts only `--suite` and `--no-rewrite`; see [EVALUATION.md](EVALUATION.md#3-running-the-evaluation).
 
 Role B reviews draft labels, the Recall@3 ceiling and the actual scores. Role D supplies
 and evaluates ten seeded defective drafts, checks groundedness and facet coverage, and

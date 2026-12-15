@@ -74,3 +74,7 @@ If the team falls behind, the **first** item on the cut list drops the relevance
 | With rewriting | 0.49 | 0.59 |
 
 Neither reaches the NFR-02 target of 0.80. The details and method are in [EVALUATION.md](../EVALUATION.md#retrieval). `RetrievalAgent.rewrite_queries` is a separate static method so the evaluation calls exactly the prompt the agent uses.
+
+### Known weakness: list items lose their heading
+
+The snapshot stores each list item as its own chunk, without the sentence that introduces the list. For example, "To reduce ATM withdrawal fees:" is chunk 0066, and its tips ("think about how much cash you need to carry", "use your debit card in stores …") are chunks 0067 to 0069. A query about ATM fees matches the heading but not the tips, so the evidence can hold the heading alone, which supports no claim. This is why Q07 released no answer on 15 December 2026 after the Planner started giving it a single facet. A fix would index each list item together with its list heading, while still citing the item's own chunk. That changes Recall@3, so it needs a new eval run.

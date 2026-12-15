@@ -145,12 +145,26 @@ def limitation_node(state: dict, source: SourceVersion | None = None) -> dict:
                 limitations.append(
                     "The reviewer could not match the drafted claims to the source text."
                 )
-    elif scope_note:
+    elif scope_note and not state.get("answerable", False):
+        # For an accepted plan the scope note only summarises the plan; it is not a limitation.
         limitations.append(scope_note)
 
-    if verdict is not None and verdict.missing_facets:
-        missing = _facet_names(state, verdict.missing_facets)
+    missing_ids = list(verdict.missing_facets) if verdict is not None else []
+    if missing_ids:
+        missing = _facet_names(state, missing_ids)
         limitations.append("No supporting evidence was found for: " + "; ".join(missing))
+
+    if supported:
+        # A partial answer names the planned facets it could not answer (NFR-10).
+        answered = {c.facet_id for c in supported}
+        unverified = [
+            f.facet_id
+            for f in state.get("facets") or []
+            if f.answerable and f.facet_id not in answered and f.facet_id not in missing_ids
+        ]
+        if unverified:
+            names = "; ".join(_facet_names(state, unverified))
+            limitations.append("The reviewer could not verify an answer for: " + names)
 
     return {
         "status": "limited",

@@ -62,9 +62,7 @@ class ReflectionMetricsTests(unittest.TestCase):
 
     def test_uncovered_facet_blocks_release(self):
         draft = Draft(claims=[_draft().claims[0]])
-        metrics = compute_reflection_metrics(
-            draft, _verdict(supported=["C1"]), _facets()
-        )
+        metrics = compute_reflection_metrics(draft, _verdict(supported=["C1"]), _facets())
         self.assertEqual(metrics.covered_facets, 1)
         self.assertEqual(metrics.facet_coverage, 0.5)
         self.assertFalse(metrics.release_ready)
@@ -96,9 +94,7 @@ class ReflectionMetricsTests(unittest.TestCase):
         self.assertFalse(metrics.release_ready)
 
     def test_revisions_are_recorded(self):
-        metrics = compute_reflection_metrics(
-            _draft(), _verdict(), _facets(), revisions_used=2
-        )
+        metrics = compute_reflection_metrics(_draft(), _verdict(), _facets(), revisions_used=2)
         self.assertEqual(metrics.revisions_used, 2)
         self.assertTrue(metrics.release_ready)
 

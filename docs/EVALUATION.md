@@ -122,6 +122,13 @@ node updates, evidence, draft, verdict, route, call counts and latency. Structur
 not a substitute for human review of claim support and facet coverage. No real-model results
 have been recorded by this update. See [verification guide](PART_E_VERIFICATION.md).
 
+The case runner also reports the reflection metrics from `finsight/reflection_metrics.py`
+([REFLECTION_METRICS.md](REFLECTION_METRICS.md)). For each case it computes them from the final
+draft, verdict and facets, with the run's revision count, and stores them as `reflection_metrics`.
+It stores the aggregate over all cases as `reflection_summary`, and prints both. A question the
+Planner correctly refuses (Cases 3 and 5) has no claims, so it counts as not released in the
+first-pass release rate; read that rate over answerable questions only.
+
 ## Recorded local real-model attempts (not a release sign-off)
 
 Qwen2.5-7B-Instruct via Ollama, snapshot `fcac-chequing-5a3c187023b043c7`.

@@ -39,3 +39,4 @@ desktop.ini
 
 # Local synthetic evaluation outputs (review before sharing)
 /eval/*-local.json
+/eval/*-local.md

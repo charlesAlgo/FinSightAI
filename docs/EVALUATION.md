@@ -75,7 +75,21 @@ Target (NFR-02): an average of 0.80 or higher. **Not met by either backend.** Qu
 
 All five cases ran twice on 14 December 2026 with `python -m eval.run_cases --backend chroma`, Qwen2.5-7B-Instruct through Ollama, on an RTX 4050 laptop GPU (6 GB), commit `258b8bc`. Apart from timings, the two runs were identical: the same facets, queries, evidence, drafts, verdicts and answers in every case. "Structurally" means the runner's checks passed (route, citations, limits); whether each claim is supported still needs Role D's human audit. Earlier Case 1 and Case 5 runs on 13 December used an RTX 4070 Ti SUPER, before the Planner prompt fix (#31).
 
+**Results depend on the machine.** Each machine repeats its own results exactly, but two machines running the same commit can disagree. At commit `258b8bc`, on an RTX 4070 Ti SUPER (16 GB) with `--backend chroma`, two runs on 14 December 2026 gave: Case 1 released (5 calls, 34 s), **Case 2 released** after two revisions (9 calls, 57 to 59 s; the overstated claim was revised away), Case 3 limited (1 call), Case 4 released after one re-retrieval (9 calls, 55 s, recovered chunk 0121) and Case 5 limited (1 call). On the RTX 4050 above, Case 2 ended in a limitation. Treat each machine's run as one sample, and record the machine with every result.
+
 **Why Case 2 fails.** The reviewer catches the defect, which is the point of the case, but it is not consistent across rounds: it rejects sentences in round 2 that it approved in round 1, with the same wording and the same citations. The same F2 and F3 sentences were approved in Case 1. A second cause is in the end node: `limitation_node` keeps only the claims approved in the *final* review, so the two claims approved in round 1 are lost and the analyst gets no answer. Possible fixes, not applied: re-review only the claims that changed, and let the limitation release claims approved in any round whose text has not changed since.
+
+**Fix: verified claims stay verified (15 December 2026).** A claim the reviewer verified stays verified while the Writer keeps it unchanged. The model still sees every claim, but cannot un-verify one, and a review with no new claim makes no model call. A limitation therefore releases every verified claim, and now names the planned facets it could not answer instead of showing the Planner's scope summary. The table shows the 10 questions in `eval/labels.json`, run end to end with `--backend chroma` on an RTX 4070 Ti SUPER, one run per question:
+
+| | Before (`c8dbcf3`, 2 runs, identical) | After the fix |
+| --- | --- | --- |
+| Fully released | 4 of 10 | 4 of 10 |
+| Limited, but with verified claims shown | 1 of 10 | 4 of 10 |
+| **Limited with no answer at all** | **5 of 10** | **2 of 10** (Q04, Q05) |
+| Claims shown to the analyst | 12 | 17 |
+| Slowest run | 85 s | 83 s |
+
+The five design cases still pass the runner's checks after the fix. A first version that sent only the new claims to the model made the reviewer stricter: in Case 4 it rejected the recovered F3 claim, which it approves when it sees all three claims together, so the fix keeps the full context. Q04 and Q05 still release nothing because no claim is ever verified. Their planned facets ask for things the article does not cover (Q05 copies a line of the Planner's topic list), which is a Planner problem. Answers vary between Ollama sessions, so each "After" figure is one sample.
 
 **Why Case 1 failed before the fixes (13 December).** The Planner finds the three designed facets. In the first evidence packet, 5 of the 8 passages are for F3, the excess charges. The 2 passages for F1, the transaction volume (chunks 0112 and 0119), are not among the F1 chunks labelled relevant in `eval/labels.json`. The reviewer marks every claim `UNSUPPORTED` or `UNCITED`, including a claim that does cite chunk 0102. It lists F1 under `missing_facets` and approves no claim. No issue has the type `MISSING_EVIDENCE`, so the router never sends the run back to Retrieval: it revises twice, stops at the revision limit and releases nothing. In the one released run, the claims only restated the facets ("... should be compared") and did not say what the article says. Most of the causes lie in the reviewer and the router (Roles D and E). Retrieval (Role B) and Writer (Role C) contribute too. After the Planner prompt fix, the facets are worded differently, and both runs so far were released. The router now also sends a run back to Retrieval when the reviewer lists `missing_facets`, not only for `MISSING_EVIDENCE` issues (#13, merged in #24). Case 4 above shows that loop working.
 
@@ -85,28 +99,35 @@ _Role D and one other member: list each held-out answer, claim by claim, with su
 
 ## Part E verification update
 
-`eval/labels.json` is a draft set selected from the pinned article, before measuring retrieval.
-Role B must confirm relevance and coverage. The initial TF-IDF, no-rewrite baseline measured
-**0.1333 (13.33%)** across five labelled facets using the supplied snapshot. This is a preliminary
-measurement, not a final NFR pass. Some facets have more than three relevant labels; their
-maximum achievable Recall@3 is `3 / number of relevant labels`, so the team must review the
-metric/target and annotation protocol rather than remove relevant labels to inflate recall.
+`eval/labels.json` has 10 questions and 26 facets. Role B reviewed every facet on 13 December
+2026 (#28); the current Recall@3 results are under [Retrieval](#retrieval). Without rewriting,
+one query returns three chunks, so a facet with more than three relevant chunks cannot reach
+1.0 in that row.
 
 Run from the repository root (with dependencies installed):
 
 ```bash
-python -m eval.run_eval --baseline-only --output eval/baseline-local.json
-python -m eval.run_eval --backend both --output eval/retrieval-local.json
-python -m eval.run_cases --backend tfidf --output eval/cases-local.json
+python eval/run_eval.py --suite retrieval --no-rewrite > eval/baseline-local.md   # no model needed
+python eval/run_eval.py --suite retrieval > eval/retrieval-local.md               # needs Ollama
+python -m eval.run_cases --backend chroma --output eval/cases-local.json
 ```
 
-Rewritten retrieval pools each facet's query results by best similarity, keeps three unique
-chunk IDs and measures intersection with all relevant labelled IDs. Both engines use the
-same real-model rewrites. The case runner uses the real graph and deliberately injects a
+`run_eval.py` accepts only `--suite` and `--no-rewrite`, and scores both backends in one run.
+With rewriting, the retrieved set for a facet is the union of each rewritten query's top 3
+(`finsight/eval_retrieval.py`), and both backends use the same real-model rewrites. The case
+runner defaults to `--backend tfidf`; pass `--backend chroma` to match the app's default.
+It uses the real graph and deliberately injects a
 bad claim in Case 2 and masks first-pass evidence in Case 4. It saves synthetic test-only
 node updates, evidence, draft, verdict, route, call counts and latency. Structural pass is
 not a substitute for human review of claim support and facet coverage. No real-model results
 have been recorded by this update. See [verification guide](PART_E_VERIFICATION.md).
+
+The case runner also reports the reflection metrics from `finsight/reflection_metrics.py`
+([REFLECTION_METRICS.md](REFLECTION_METRICS.md)). For each case it computes them from the final
+draft, verdict and facets, with the run's revision count, and stores them as `reflection_metrics`.
+It stores the aggregate over all cases as `reflection_summary`, and prints both. A question the
+Planner correctly refuses (Cases 3 and 5) has no claims, so it counts as not released in the
+first-pass release rate; read that rate over answerable questions only.
 
 ## Recorded local real-model attempts (not a release sign-off)
 
@@ -141,6 +162,11 @@ Recall@3 and the human claim audit are still outstanding.
 ### Post-Merge Retrieval Evaluation
 
 The integrated FinSight AI prototype was evaluated using 10 questions and 26 research facets.
+
+> Measured before the label review in #28 (draft labels) and on a different machine from the
+> [Retrieval](#retrieval) results above, which use the reviewed labels. The rewrites come from the
+> model and differ between machines and Ollama sessions, so the rewriting rows are not directly
+> comparable.
 
 | Search backend | Without rewriting | With rewriting — Run 1 | With rewriting — Run 2 |
 | --- | --- | --- | --- |
